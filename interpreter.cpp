@@ -1,4 +1,5 @@
 // AST interpreter. Included after runtime.cpp.
+#include <algorithm>
 #include <climits>
 #include <memory>
 #include <ostream>

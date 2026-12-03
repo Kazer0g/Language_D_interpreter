@@ -153,23 +153,41 @@ void destroyProgram(vector<Stmt*>& program) {
 struct Parser {
     vector<Token> tokens;
     size_t pos = 0;
+    bool ignoreNewlines = false;
 
     Parser(vector<Token> t) : tokens(t) {}
 
     // ----
 
-    Token& peek(int ahead = 0) {
-        size_t i = pos + ahead;
-        if (i >= tokens.size()) return tokens.back();   // последний токен всегда T_EOF
-        return tokens[i];
+    struct NewlineMode {
+        bool& ignoreNewlines;
+        bool previous;
+
+        NewlineMode(Parser& parser, bool enabled)
+            : ignoreNewlines(parser.ignoreNewlines), previous(ignoreNewlines) {
+            ignoreNewlines = enabled;
+        }
+        ~NewlineMode() { ignoreNewlines = previous; }
+    };
+
+    size_t tokenIndex(size_t ahead = 0) const {
+        size_t i = pos;
+        while (true) {
+            while (ignoreNewlines && tokens[i].kind == T_NEWLINE) ++i;
+            if (ahead == 0 || tokens[i].kind == T_EOF) return i;
+            --ahead;
+            ++i;
+        }
     }
+
+    const Token& peek(size_t ahead = 0) const { return tokens[tokenIndex(ahead)]; }
 
     bool check(TokenKind k) { return peek().kind == k; }
 
     Token advance() {
-        Token t = peek();
-        if (t.kind != T_EOF) pos++;
-        return t;
+        size_t i = tokenIndex();
+        if (tokens[i].kind != T_EOF) pos = i + 1;
+        return tokens[i];
     }
 
     bool match(TokenKind k) {
@@ -201,7 +219,6 @@ struct Parser {
                             to_string(t.column) + ": " + message);
     }
 
-    // Внутри скобок ( ) [ ] { } перевод строки ничего не значит
     void skipNewlines() {
         while (check(T_NEWLINE)) advance();
     }
@@ -227,7 +244,6 @@ struct Parser {
     // ========================================================================
 
     // Основной цикл для парсинга
-    // Program : { Statement [ ; ] }
     vector<Stmt*> parseProgram() {
         vector<Stmt*> program;
         while (true) {
@@ -239,21 +255,23 @@ struct Parser {
         return program;
     }
 
-    // После оператора: необязательная ';'
-    void endOfStatement() {
-        match(T_SEMICOLON);
+    void endOfStatement(bool inBody = false) {
+        if (match(T_SEMICOLON) || check(T_NEWLINE) || check(T_EOF)) return;
+        if (inBody && (check(T_END) || check(T_ELSE))) return;
+        fail("expected a newline or ';' between statements, got " + describe(peek()));
     }
 
-    // Body : Statement { [ ; ] Statement }
     // Тело заканчивается на 'end' или 'else'
     // Хотя бы один оператор обязателен (Q35).
     vector<Stmt*> parseBody(string where) {
+        // Переводы строк разделяют операторы и в функции внутри скобок.
+        NewlineMode newlines(*this, false);
         vector<Stmt*> body;
         while (true) {
             skipNewlines();
             if (check(T_END) || check(T_ELSE) || check(T_EOF)) break;
             body.push_back(parseStatement());
-            endOfStatement();
+            endOfStatement(true);
         }
         if (body.empty()) fail("empty " + where + ": a body needs at least one statement");
         return body;
@@ -266,7 +284,7 @@ struct Parser {
         while (true) {
             if (check(T_NEWLINE) || check(T_EOF) || check(T_END) || check(T_ELSE)) break;
             body.push_back(parseStatement());
-            endOfStatement();
+            endOfStatement(true);
         }
         if (body.empty()) fail("empty body after '=>'");
         return body;
@@ -508,8 +526,16 @@ struct Parser {
         if (match(T_TYPE_STRING)) return "string";
         if (match(T_NONE))        return "none";
         if (match(T_FUNC))        return "func";
-        if (match(T_LBRACKET)) { expect(T_RBRACKET, "']' (type [ ])"); return "[]"; }
-        if (match(T_LBRACE))   { expect(T_RBRACE, "'}' (type { })");   return "{}"; }
+        if (match(T_LBRACKET)) {
+            NewlineMode newlines(*this, true);
+            expect(T_RBRACKET, "']' (type [ ])");
+            return "[]";
+        }
+        if (match(T_LBRACE)) {
+            NewlineMode newlines(*this, true);
+            expect(T_RBRACE, "'}' (type { })");
+            return "{}";
+        }
         fail("expected a type after 'is' (int, real, bool, string, none, [ ], { }, func), got " +
              describe(peek()));
         return "";
@@ -557,9 +583,8 @@ struct Parser {
 
             case T_LPAREN: {
                 advance();
-                skipNewlines();
+                NewlineMode newlines(*this, true);
                 Expr* inner = parseExpression();
-                skipNewlines();
                 expect(T_RPAREN, "')'");
                 return inner;   // скобки нужны только для порядка — в дереве их нет
             }
@@ -573,12 +598,10 @@ struct Parser {
     // Array : [ [ Expression { , Expression } ] ]     — может быть пустым: []
     Expr* parseArray() {
         Expr* e = newExpr(E_ARRAY, expect(T_LBRACKET, "'['"));
-        skipNewlines();
+        NewlineMode newlines(*this, true);
         if (match(T_RBRACKET)) return e;
         do {
-            skipNewlines();
             e->items.push_back(parseExpression());
-            skipNewlines();
         } while (match(T_COMMA));
         expect(T_RBRACKET, "',' or ']' in the array");
         return e;
@@ -588,10 +611,9 @@ struct Parser {
     // TupleElement : [ IDENT := ] Expression
     Expr* parseTuple() {
         Expr* e = newExpr(E_TUPLE, expect(T_LBRACE, "'{'"));
-        skipNewlines();
+        NewlineMode newlines(*this, true);
         if (check(T_RBRACE)) fail("empty tuple '{}' is not allowed ({} is only a type after 'is')");
         do {
-            skipNewlines();
             string name = "";
             // Именованный элемент, только если за именем сразу идёт ':='.
             if (check(T_IDENT) && peek(1).kind == T_ASSIGN) {
@@ -600,7 +622,6 @@ struct Parser {
             }
             e->names.push_back(name);
             e->items.push_back(parseExpression());
-            skipNewlines();
         } while (match(T_COMMA));
         expect(T_RBRACE, "',' or '}' in the tuple");
         return e;
@@ -613,12 +634,10 @@ struct Parser {
         Expr* e = newExpr(E_FUNC, expect(T_FUNC, "'func'"));
 
         if (match(T_LPAREN)) {
-            skipNewlines();
+            NewlineMode newlines(*this, true);
             if (!check(T_RPAREN)) {           // func() — то же, что func
                 do {
-                    skipNewlines();
                     e->names.push_back(expect(T_IDENT, "a parameter name").text);
-                    skipNewlines();
                 } while (match(T_COMMA));
             }
             expect(T_RPAREN, "',' or ')' after parameters");
@@ -650,21 +669,18 @@ struct Parser {
         while (true) {
             if (check(T_LBRACKET)) {
                 Expr* e = newExpr(E_INDEX, advance());
+                NewlineMode newlines(*this, true);
                 e->target = ref;
-                skipNewlines();
                 e->index = parseExpression();
-                skipNewlines();
                 expect(T_RBRACKET, "']'");
                 ref = e;
             } else if (check(T_LPAREN)) {
                 Expr* e = newExpr(E_CALL, advance());
+                NewlineMode newlines(*this, true);
                 e->target = ref;
-                skipNewlines();
                 if (!check(T_RPAREN)) {       // f() — вызов без аргументов
                     do {
-                        skipNewlines();
                         e->items.push_back(parseExpression());
-                        skipNewlines();
                     } while (match(T_COMMA));
                 }
                 expect(T_RPAREN, "',' or ')' in the call");
