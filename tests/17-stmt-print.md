@@ -1,7 +1,7 @@
 # Block 17 — Print
 
 Prefix `T-PRN` · Index: [Tests.md](Tests.md) · Conventions: [IDs](Tests.md#test-ids)
-Spec: [§4.8 Print](../Language%20D.md#48-print)
+Spec: [§4.8 Print](../docs/README.md#48-print)
 
 **Program**: [`17-stmt-print`](17-stmt-print) — every runnable test of this block composed into one program, negatives listed commented out at the end.
 
@@ -14,8 +14,8 @@ Print
 
 `print` is the language's only output statement. The description does not fix the
 **format** of the output; it is decided by
-[Q15](../Language%20D.md#11-spec-ambiguities-and-decisions) and written out in
-[§4.8](../Language%20D.md#48-print): values separated by one space, one newline per
+[Q15](../docs/README.md#11-spec-ambiguities-and-decisions) and written out in
+[§4.8](../docs/README.md#48-print): values separated by one space, one newline per
 `print`, reals always with a `.`, strings without quotes, `[1, 2]`, `{a := 1, 2}`,
 `func`, `none`. Section `4xx` verifies each rule of that format.
 
@@ -47,7 +47,7 @@ Print
 | T-PRN-106 | `print 1,` | syntax error — trailing comma |
 | T-PRN-107 | `print 1 2` | syntax error — missing comma |
 | T-PRN-108 | `print ,1` | syntax error |
-| T-PRN-109 | `var n` <br> `print n` | `none` — printing `none` is allowed ([Q31](../Language%20D.md#11-spec-ambiguities-and-decisions), [T-IS-410](11-op-type-check-is.md#4xx--none-handling)) |
+| T-PRN-109 | `var n` <br> `print n` | `none` — printing `none` is allowed ([Q31](../docs/README.md#11-spec-ambiguities-and-decisions), [T-IS-410](11-op-type-check-is.md#4xx--none-handling)) |
 
 ## 2xx — Sequencing
 
@@ -60,7 +60,7 @@ Print
 | T-PRN-205 | `print 1, 2` | `1 2` — one line; the comma list never breaks the line |
 | T-PRN-206 | `print 1, 1 / 0` | runtime error, **nothing printed** — all arguments are evaluated before anything is written |
 
-## 4xx — Output format ([Q15](../Language%20D.md#11-spec-ambiguities-and-decisions))
+## 4xx — Output format ([Q15](../docs/README.md#11-spec-ambiguities-and-decisions))
 
 | ID | Program | Expected | Rule |
 |---|---|---|---|
@@ -88,6 +88,6 @@ Print
 
 | ID | Question | Decision | Verified by |
 |---|---|---|---|
-| T-PRN-901 | [Q15](../Language%20D.md#11-spec-ambiguities-and-decisions) — the output format. | As in [§4.8](../Language%20D.md#48-print). | `T-PRN-401`–`T-PRN-419` |
+| T-PRN-901 | [Q15](../docs/README.md#11-spec-ambiguities-and-decisions) — the output format. | As in [§4.8](../docs/README.md#48-print). | `T-PRN-401`–`T-PRN-419` |
 | T-PRN-902 | Is there any output statement that does not append a newline? | No — `print` is the only output statement and it always ends the line. | `T-PRN-201`, `T-PRN-408` |
-| T-PRN-903 | [Q28](../Language%20D.md#11-spec-ambiguities-and-decisions) — how many digits a real prints. | As many as needed to read back the same double, no more. | `T-PRN-403`, `T-PRN-414` |
+| T-PRN-903 | [Q28](../docs/README.md#11-spec-ambiguities-and-decisions) — how many digits a real prints. | As many as needed to read back the same double, no more. | `T-PRN-403`, `T-PRN-414` |

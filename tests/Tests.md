@@ -9,7 +9,7 @@ both directions:
 - [Index B — by test block](#index-b--by-test-block): start from a test file, find the
   rule it verifies.
 
-Spec: [Language D.md](../Language%20D.md) · Custom programs: [custom/Custom.md](custom/Custom.md)
+Spec: [Language D.md](../docs/README.md) · Custom programs: [custom/Custom.md](custom/Custom.md)
 
 ## Two kinds of file
 
@@ -27,14 +27,14 @@ of the same file, one per entry, ready to be uncommented one at a time.
 
 Two things the composed programs rely on, both noted in every file's header:
 
-- `//` line comments ([Q16](../Language%20D.md#11-spec-ambiguities-and-decisions));
-- a **branch body is a scope** ([§3.2](../Language%20D.md#32-scope-and-visibility)), so
+- `//` line comments ([Q16](../docs/README.md#11-spec-ambiguities-and-decisions));
+- a **branch body is a scope** ([§3.2](../docs/README.md#32-scope-and-visibility)), so
   `if true then ... end` wraps each test that declares variables and keeps one test's
   `var a` from colliding with the next one's.
 
 **Every question the description left open is decided.** The decisions are numbered
 Q1–Q44 and collected in
-[Language D.md §11](../Language%20D.md#11-spec-ambiguities-and-decisions); each block's
+[Language D.md §11](../docs/README.md#11-spec-ambiguities-and-decisions); each block's
 `9xx` section names the questions it raised and the tests that now verify the answer.
 There is no test in the suite whose expected value is still `?`.
 
@@ -58,7 +58,7 @@ negative type test for addition without opening the file:
 | `2xx` | **semantics** | Behaviour beyond the type matrix: precedence, order, scope, mutation. |
 | `3xx` | **structure** | Grammar and syntax shape (separators, optional parts, nesting). |
 | `4xx` | **edge** | Boundaries: empty, single element, deep nesting, aliasing. |
-| `9xx` | **decided** | A question the description left open, with the decision taken ([§11](../Language%20D.md#11-spec-ambiguities-and-decisions)) and the tests that verify it. A `9xx` row that carries its own program is an ordinary pass/fail test; one that only points at other IDs is a record of the decision. |
+| `9xx` | **decided** | A question the description left open, with the decision taken ([§11](../docs/README.md#11-spec-ambiguities-and-decisions)) and the tests that verify it. A `9xx` row that carries its own program is an ordinary pass/fail test; one that only points at other IDs is a record of the decision. |
 
 IDs are **never reused**. If a test is dropped, its ID retires with it. A test whose
 verdict changed when a question was decided keeps its ID and its place — for example
@@ -93,13 +93,13 @@ Each binary operator block contains the same three sections in the same order:
 ### Expected results
 
 - A positive test states the exact expected console output, in the format fixed by
-  [Q15](../Language%20D.md#11-spec-ambiguities-and-decisions): one space between the
+  [Q15](../docs/README.md#11-spec-ambiguities-and-decisions): one space between the
   values of one `print`, one line per `print`.
 - A negative test states `runtime error` — the language is dynamic, so operand type
   control happens **during execution**, not at compile time
-  ([spec §8](../Language%20D.md#8-operator-semantics)). A test that must be rejected
+  ([spec §8](../docs/README.md#8-operator-semantics)). A test that must be rejected
   before execution states `syntax error` or `semantic error` instead. Which errors are
-  which is fixed by [Q24](../Language%20D.md#11-spec-ambiguities-and-decisions): grammar
+  which is fixed by [Q24](../docs/README.md#11-spec-ambiguities-and-decisions): grammar
   violations are syntax errors; the three placement rules (`exit`, `return`, call as
   assignment target) are semantic errors detected by Analyzer;
   everything else is a runtime error.
@@ -110,39 +110,39 @@ Each binary operator block contains the same three sections in the same order:
 
 ## Index A — by language topic
 
-Follows the section order of [Language D.md](../Language%20D.md).
+Follows the section order of [Language D.md](../docs/README.md).
 
 | Spec section                                                                   | Verified by                                                                  | IDs                             |     |
 | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- | ------------------------------- | --- |
-| [§2 Program Structure](../Language%20D.md#2-program-structure)                 | [01-lexical-and-literals.md](01-lexical-and-literals.md)                     | `T-LEX-3xx`                     |     |
-| [§3.1 Variable Declaration](../Language%20D.md#31-variable-declaration)        | [02-declarations-and-scope.md](02-declarations-and-scope.md)                 | `T-DECL-0xx`, `T-DECL-1xx`      |     |
-| [§3.2 Scope and Visibility](../Language%20D.md#32-scope-and-visibility)        | [02-declarations-and-scope.md](02-declarations-and-scope.md)                 | `T-DECL-2xx`                    |     |
-| [§4.1 Assignment](../Language%20D.md#41-assignment)                            | [03-assignment.md](03-assignment.md)                                         | `T-ASGN-*`                      |     |
-| [§4.2 If](../Language%20D.md#42-if)                                            | [15-stmt-conditionals.md](15-stmt-conditionals.md)                           | `T-IF-0xx`, `T-IF-1xx`          |     |
-| [§4.3 IfShort](../Language%20D.md#43-ifshort)                                  | [15-stmt-conditionals.md](15-stmt-conditionals.md)                           | `T-IF-2xx`                      |     |
-| [§4.4 Body](../Language%20D.md#44-body)                                        | [01-lexical-and-literals.md](01-lexical-and-literals.md)                     | `T-LEX-3xx`                     |     |
-| [§4.5 Loop](../Language%20D.md#45-loop)                                        | [16-stmt-loops.md](16-stmt-loops.md)                                         | `T-LOOP-0xx`–`T-LOOP-3xx`       |     |
-| [§4.6 Exit](../Language%20D.md#46-exit)                                        | [16-stmt-loops.md](16-stmt-loops.md)                                         | `T-LOOP-4xx`                    |     |
-| [§4.7 Return](../Language%20D.md#47-return)                                    | [14-type-functions.md](14-type-functions.md)                                 | `T-FUN-3xx`                     |     |
-| [§4.8 Print](../Language%20D.md#48-print)                                      | [17-stmt-print.md](17-stmt-print.md)                                         | `T-PRN-*`                       |     |
-| [§5 Expressions](../Language%20D.md#5-expressions)                             | [18-expression-precedence.md](18-expression-precedence.md)                   | `T-PREC-*`                      |     |
-| [§5.7 TypeIndicator](../Language%20D.md#57-typeindicator)                      | [11-op-type-check-is.md](11-op-type-check-is.md)                             | `T-IS-0xx`                      |     |
-| [§6 References](../Language%20D.md#6-references-accessors)                     | [12](12-type-arrays.md), [13](13-type-tuples.md), [14](14-type-functions.md) | `T-ARR-*`, `T-TUP-*`, `T-FUN-*` |     |
-| [§7.1–7.4 Simple types](../Language%20D.md#7-types-and-literals)               | [01-lexical-and-literals.md](01-lexical-and-literals.md)                     | `T-LEX-0xx`                     |     |
-| [§7.5 Array](../Language%20D.md#75-array)                                      | [12-type-arrays.md](12-type-arrays.md)                                       | `T-ARR-*`                       |     |
-| [§7.6 Tuple](../Language%20D.md#76-tuple)                                      | [13-type-tuples.md](13-type-tuples.md)                                       | `T-TUP-*`                       |     |
-| [§7.7 Function](../Language%20D.md#77-function)                                | [14-type-functions.md](14-type-functions.md)                                 | `T-FUN-*`                       |     |
-| [§7.8 none](../Language%20D.md#78-none)                                        | [11-op-type-check-is.md](11-op-type-check-is.md)                             | `T-IS-4xx`                      |     |
-| [§8.1 Addition](../Language%20D.md#81-addition)                                | [04-op-addition.md](04-op-addition.md)                                       | `T-ADD-*`                       |     |
-| [§8.2 Subtraction](../Language%20D.md#82-subtraction)                          | [05-op-subtraction.md](05-op-subtraction.md)                                 | `T-SUB-*`                       |     |
-| [§8.3 Multiplication](../Language%20D.md#83-multiplication)                    | [06-op-multiplication.md](06-op-multiplication.md)                           | `T-MUL-*`                       |     |
-| [§8.4 Division](../Language%20D.md#84-division)                                | [07-op-division.md](07-op-division.md)                                       | `T-DIV-*`                       |     |
-| [§8.5 Comparisons](../Language%20D.md#85-comparisons)                          | [08-op-comparison.md](08-op-comparison.md)                                   | `T-CMP-*`                       |     |
-| [§8.6 Unary plus and minus](../Language%20D.md#86-unary-plus-and-minus)        | [09-op-unary-sign.md](09-op-unary-sign.md)                                   | `T-UNS-*`                       |     |
-| [§8.7 Logical operations](../Language%20D.md#87-logical-operations)            | [10-op-logical.md](10-op-logical.md)                                         | `T-LOG-0xx`–`T-LOG-4xx`         |     |
-| [§8.8 Unary negation](../Language%20D.md#88-unary-negation)                    | [10-op-logical.md](10-op-logical.md)                                         | `T-LOG-5xx`                     |     |
-| [§8.9 Type check `is`](../Language%20D.md#89-type-check-is)                    | [11-op-type-check-is.md](11-op-type-check-is.md)                             | `T-IS-*`                        |     |
-| [§9 Implicit Type Conversions](../Language%20D.md#9-implicit-type-conversions) | [19-implicit-conversions.md](19-implicit-conversions.md)                     | `T-CONV-*`                      |     |
+| [§2 Program Structure](../docs/README.md#2-program-structure)                 | [01-lexical-and-literals.md](01-lexical-and-literals.md)                     | `T-LEX-3xx`                     |     |
+| [§3.1 Variable Declaration](../docs/README.md#31-variable-declaration)        | [02-declarations-and-scope.md](02-declarations-and-scope.md)                 | `T-DECL-0xx`, `T-DECL-1xx`      |     |
+| [§3.2 Scope and Visibility](../docs/README.md#32-scope-and-visibility)        | [02-declarations-and-scope.md](02-declarations-and-scope.md)                 | `T-DECL-2xx`                    |     |
+| [§4.1 Assignment](../docs/README.md#41-assignment)                            | [03-assignment.md](03-assignment.md)                                         | `T-ASGN-*`                      |     |
+| [§4.2 If](../docs/README.md#42-if)                                            | [15-stmt-conditionals.md](15-stmt-conditionals.md)                           | `T-IF-0xx`, `T-IF-1xx`          |     |
+| [§4.3 IfShort](../docs/README.md#43-ifshort)                                  | [15-stmt-conditionals.md](15-stmt-conditionals.md)                           | `T-IF-2xx`                      |     |
+| [§4.4 Body](../docs/README.md#44-body)                                        | [01-lexical-and-literals.md](01-lexical-and-literals.md)                     | `T-LEX-3xx`                     |     |
+| [§4.5 Loop](../docs/README.md#45-loop)                                        | [16-stmt-loops.md](16-stmt-loops.md)                                         | `T-LOOP-0xx`–`T-LOOP-3xx`       |     |
+| [§4.6 Exit](../docs/README.md#46-exit)                                        | [16-stmt-loops.md](16-stmt-loops.md)                                         | `T-LOOP-4xx`                    |     |
+| [§4.7 Return](../docs/README.md#47-return)                                    | [14-type-functions.md](14-type-functions.md)                                 | `T-FUN-3xx`                     |     |
+| [§4.8 Print](../docs/README.md#48-print)                                      | [17-stmt-print.md](17-stmt-print.md)                                         | `T-PRN-*`                       |     |
+| [§5 Expressions](../docs/README.md#5-expressions)                             | [18-expression-precedence.md](18-expression-precedence.md)                   | `T-PREC-*`                      |     |
+| [§5.7 TypeIndicator](../docs/README.md#57-typeindicator)                      | [11-op-type-check-is.md](11-op-type-check-is.md)                             | `T-IS-0xx`                      |     |
+| [§6 References](../docs/README.md#6-references-accessors)                     | [12](12-type-arrays.md), [13](13-type-tuples.md), [14](14-type-functions.md) | `T-ARR-*`, `T-TUP-*`, `T-FUN-*` |     |
+| [§7.1–7.4 Simple types](../docs/README.md#7-types-and-literals)               | [01-lexical-and-literals.md](01-lexical-and-literals.md)                     | `T-LEX-0xx`                     |     |
+| [§7.5 Array](../docs/README.md#75-array)                                      | [12-type-arrays.md](12-type-arrays.md)                                       | `T-ARR-*`                       |     |
+| [§7.6 Tuple](../docs/README.md#76-tuple)                                      | [13-type-tuples.md](13-type-tuples.md)                                       | `T-TUP-*`                       |     |
+| [§7.7 Function](../docs/README.md#77-function)                                | [14-type-functions.md](14-type-functions.md)                                 | `T-FUN-*`                       |     |
+| [§7.8 none](../docs/README.md#78-none)                                        | [11-op-type-check-is.md](11-op-type-check-is.md)                             | `T-IS-4xx`                      |     |
+| [§8.1 Addition](../docs/README.md#81-addition)                                | [04-op-addition.md](04-op-addition.md)                                       | `T-ADD-*`                       |     |
+| [§8.2 Subtraction](../docs/README.md#82-subtraction)                          | [05-op-subtraction.md](05-op-subtraction.md)                                 | `T-SUB-*`                       |     |
+| [§8.3 Multiplication](../docs/README.md#83-multiplication)                    | [06-op-multiplication.md](06-op-multiplication.md)                           | `T-MUL-*`                       |     |
+| [§8.4 Division](../docs/README.md#84-division)                                | [07-op-division.md](07-op-division.md)                                       | `T-DIV-*`                       |     |
+| [§8.5 Comparisons](../docs/README.md#85-comparisons)                          | [08-op-comparison.md](08-op-comparison.md)                                   | `T-CMP-*`                       |     |
+| [§8.6 Unary plus and minus](../docs/README.md#86-unary-plus-and-minus)        | [09-op-unary-sign.md](09-op-unary-sign.md)                                   | `T-UNS-*`                       |     |
+| [§8.7 Logical operations](../docs/README.md#87-logical-operations)            | [10-op-logical.md](10-op-logical.md)                                         | `T-LOG-0xx`–`T-LOG-4xx`         |     |
+| [§8.8 Unary negation](../docs/README.md#88-unary-negation)                    | [10-op-logical.md](10-op-logical.md)                                         | `T-LOG-5xx`                     |     |
+| [§8.9 Type check `is`](../docs/README.md#89-type-check-is)                    | [11-op-type-check-is.md](11-op-type-check-is.md)                             | `T-IS-*`                        |     |
+| [§9 Implicit Type Conversions](../docs/README.md#9-implicit-type-conversions) | [19-implicit-conversions.md](19-implicit-conversions.md)                     | `T-CONV-*`                      |     |
 
 ---
 
@@ -150,25 +150,25 @@ Follows the section order of [Language D.md](../Language%20D.md).
 
 | # | Description | Program | Prefix | Covers | Spec |
 |---|---|---|---|---|---|
-| 01 | [01-lexical-and-literals.md](01-lexical-and-literals.md) | [`01-lexical-and-literals`](01-lexical-and-literals) | `LEX` | Literal forms of every type, statement separators, comments | [§2](../Language%20D.md#2-program-structure), [§7](../Language%20D.md#7-types-and-literals) |
-| 02 | [02-declarations-and-scope.md](02-declarations-and-scope.md) | [`02-declarations-and-scope`](02-declarations-and-scope) | `DECL` | `var`, multiple definitions, `none` default, shadowing, redeclaration | [§3](../Language%20D.md#3-declarations) |
-| 03 | [03-assignment.md](03-assignment.md) | [`03-assignment`](03-assignment) | `ASGN` | `Reference := Expression`, type change on reassignment, all reference forms as targets | [§4.1](../Language%20D.md#41-assignment) |
-| 04 | [04-op-addition.md](04-op-addition.md) | [`04-op-addition`](04-op-addition) | `ADD` | `+` on supported and unsupported types (incl. string/array/tuple concatenation) | [§8.1](../Language%20D.md#81-addition) |
-| 05 | [05-op-subtraction.md](05-op-subtraction.md) | [`05-op-subtraction`](05-op-subtraction) | `SUB` | `-` on supported and unsupported types | [§8.2](../Language%20D.md#82-subtraction) |
-| 06 | [06-op-multiplication.md](06-op-multiplication.md) | [`06-op-multiplication`](06-op-multiplication) | `MUL` | `*` on supported and unsupported types | [§8.3](../Language%20D.md#83-multiplication) |
-| 07 | [07-op-division.md](07-op-division.md) | [`07-op-division`](07-op-division) | `DIV` | `/` on supported and unsupported types, integer round-down | [§8.4](../Language%20D.md#84-division) |
-| 08 | [08-op-comparison.md](08-op-comparison.md) | [`08-op-comparison`](08-op-comparison) | `CMP` | `< > <= >= = /=` on supported and unsupported types | [§8.5](../Language%20D.md#85-comparisons) |
-| 09 | [09-op-unary-sign.md](09-op-unary-sign.md) | [`09-op-unary-sign`](09-op-unary-sign) | `UNS` | Unary `+` and `-` | [§8.6](../Language%20D.md#86-unary-plus-and-minus) |
-| 10 | [10-op-logical.md](10-op-logical.md) | [`10-op-logical`](10-op-logical) | `LOG` | `and`, `or`, `xor`, `not` | [§8.7](../Language%20D.md#87-logical-operations), [§8.8](../Language%20D.md#88-unary-negation) |
-| 11 | [11-op-type-check-is.md](11-op-type-check-is.md) | [`11-op-type-check-is`](11-op-type-check-is) | `IS` | `is` against every `TypeIndicator`, and `none` handling | [§8.9](../Language%20D.md#89-type-check-is), [§7.8](../Language%20D.md#78-none) |
-| 12 | [12-type-arrays.md](12-type-arrays.md) | [`12-type-arrays`](12-type-arrays) | `ARR` | Array literals, 1-based access, associative/sparse keys, dynamic growth | [§7.5](../Language%20D.md#75-array) |
-| 13 | [13-type-tuples.md](13-type-tuples.md) | [`13-type-tuples`](13-type-tuples) | `TUP` | Tuple literals, named/unnamed elements, dot and positional access, immutability | [§7.6](../Language%20D.md#76-tuple) |
-| 14 | [14-type-functions.md](14-type-functions.md) | [`14-type-functions`](14-type-functions) | `FUN` | Function literals, both body forms, calls, functions as values, `return` | [§7.7](../Language%20D.md#77-function), [§4.7](../Language%20D.md#47-return) |
-| 15 | [15-stmt-conditionals.md](15-stmt-conditionals.md) | [`15-stmt-conditionals`](15-stmt-conditionals) | `IF` | `if/then/else/end` and `if =>` short form | [§4.2](../Language%20D.md#42-if), [§4.3](../Language%20D.md#43-ifshort) |
-| 16 | [16-stmt-loops.md](16-stmt-loops.md) | [`16-stmt-loops`](16-stmt-loops) | `LOOP` | `while`, `for` range, `for in` aggregate, infinite `loop`, `exit` | [§4.5](../Language%20D.md#45-loop), [§4.6](../Language%20D.md#46-exit) |
-| 17 | [17-stmt-print.md](17-stmt-print.md) | [`17-stmt-print`](17-stmt-print) | `PRN` | `print` with one and many expressions, value rendering | [§4.8](../Language%20D.md#48-print) |
-| 18 | [18-expression-precedence.md](18-expression-precedence.md) | [`18-expression-precedence`](18-expression-precedence) | `PREC` | Precedence and associativity across all five expression levels | [§5](../Language%20D.md#5-expressions) |
-| 19 | [19-implicit-conversions.md](19-implicit-conversions.md) | [`19-implicit-conversions`](19-implicit-conversions) | `CONV` | Integer → real widening in arithmetic and comparison | [§9](../Language%20D.md#9-implicit-type-conversions) |
+| 01 | [01-lexical-and-literals.md](01-lexical-and-literals.md) | [`01-lexical-and-literals`](01-lexical-and-literals) | `LEX` | Literal forms of every type, statement separators, comments | [§2](../docs/README.md#2-program-structure), [§7](../docs/README.md#7-types-and-literals) |
+| 02 | [02-declarations-and-scope.md](02-declarations-and-scope.md) | [`02-declarations-and-scope`](02-declarations-and-scope) | `DECL` | `var`, multiple definitions, `none` default, shadowing, redeclaration | [§3](../docs/README.md#3-declarations) |
+| 03 | [03-assignment.md](03-assignment.md) | [`03-assignment`](03-assignment) | `ASGN` | `Reference := Expression`, type change on reassignment, all reference forms as targets | [§4.1](../docs/README.md#41-assignment) |
+| 04 | [04-op-addition.md](04-op-addition.md) | [`04-op-addition`](04-op-addition) | `ADD` | `+` on supported and unsupported types (incl. string/array/tuple concatenation) | [§8.1](../docs/README.md#81-addition) |
+| 05 | [05-op-subtraction.md](05-op-subtraction.md) | [`05-op-subtraction`](05-op-subtraction) | `SUB` | `-` on supported and unsupported types | [§8.2](../docs/README.md#82-subtraction) |
+| 06 | [06-op-multiplication.md](06-op-multiplication.md) | [`06-op-multiplication`](06-op-multiplication) | `MUL` | `*` on supported and unsupported types | [§8.3](../docs/README.md#83-multiplication) |
+| 07 | [07-op-division.md](07-op-division.md) | [`07-op-division`](07-op-division) | `DIV` | `/` on supported and unsupported types, integer round-down | [§8.4](../docs/README.md#84-division) |
+| 08 | [08-op-comparison.md](08-op-comparison.md) | [`08-op-comparison`](08-op-comparison) | `CMP` | `< > <= >= = /=` on supported and unsupported types | [§8.5](../docs/README.md#85-comparisons) |
+| 09 | [09-op-unary-sign.md](09-op-unary-sign.md) | [`09-op-unary-sign`](09-op-unary-sign) | `UNS` | Unary `+` and `-` | [§8.6](../docs/README.md#86-unary-plus-and-minus) |
+| 10 | [10-op-logical.md](10-op-logical.md) | [`10-op-logical`](10-op-logical) | `LOG` | `and`, `or`, `xor`, `not` | [§8.7](../docs/README.md#87-logical-operations), [§8.8](../docs/README.md#88-unary-negation) |
+| 11 | [11-op-type-check-is.md](11-op-type-check-is.md) | [`11-op-type-check-is`](11-op-type-check-is) | `IS` | `is` against every `TypeIndicator`, and `none` handling | [§8.9](../docs/README.md#89-type-check-is), [§7.8](../docs/README.md#78-none) |
+| 12 | [12-type-arrays.md](12-type-arrays.md) | [`12-type-arrays`](12-type-arrays) | `ARR` | Array literals, 1-based access, associative/sparse keys, dynamic growth | [§7.5](../docs/README.md#75-array) |
+| 13 | [13-type-tuples.md](13-type-tuples.md) | [`13-type-tuples`](13-type-tuples) | `TUP` | Tuple literals, named/unnamed elements, dot and positional access, immutability | [§7.6](../docs/README.md#76-tuple) |
+| 14 | [14-type-functions.md](14-type-functions.md) | [`14-type-functions`](14-type-functions) | `FUN` | Function literals, both body forms, calls, functions as values, `return` | [§7.7](../docs/README.md#77-function), [§4.7](../docs/README.md#47-return) |
+| 15 | [15-stmt-conditionals.md](15-stmt-conditionals.md) | [`15-stmt-conditionals`](15-stmt-conditionals) | `IF` | `if/then/else/end` and `if =>` short form | [§4.2](../docs/README.md#42-if), [§4.3](../docs/README.md#43-ifshort) |
+| 16 | [16-stmt-loops.md](16-stmt-loops.md) | [`16-stmt-loops`](16-stmt-loops) | `LOOP` | `while`, `for` range, `for in` aggregate, infinite `loop`, `exit` | [§4.5](../docs/README.md#45-loop), [§4.6](../docs/README.md#46-exit) |
+| 17 | [17-stmt-print.md](17-stmt-print.md) | [`17-stmt-print`](17-stmt-print) | `PRN` | `print` with one and many expressions, value rendering | [§4.8](../docs/README.md#48-print) |
+| 18 | [18-expression-precedence.md](18-expression-precedence.md) | [`18-expression-precedence`](18-expression-precedence) | `PREC` | Precedence and associativity across all five expression levels | [§5](../docs/README.md#5-expressions) |
+| 19 | [19-implicit-conversions.md](19-implicit-conversions.md) | [`19-implicit-conversions`](19-implicit-conversions) | `CONV` | Integer → real widening in arithmetic and comparison | [§9](../docs/README.md#9-implicit-type-conversions) |
 
 ---
 
@@ -184,8 +184,8 @@ which types one operator accepts.
 | integer ⊕ real | Real | Real | Real | Real | boolean | boolean | — | ✗ | ✗ |
 | real ⊕ integer | Real | Real | Real | Real | boolean | boolean | Real | ✗ | ✗ |
 | real ⊕ real | Real | Real | Real | Real | boolean | boolean | — | ✗ | ✗ |
-| string ⊕ string | String | ✗ | ✗ | ✗ | ✗ | **boolean** ([Q5](../Language%20D.md#11-spec-ambiguities-and-decisions)) | ✗ | ✗ | ✗ |
-| boolean ⊕ boolean | ✗ | ✗ | ✗ | ✗ | ✗ | **boolean** ([Q5](../Language%20D.md#11-spec-ambiguities-and-decisions)) | ✗ | Boolean | Boolean |
+| string ⊕ string | String | ✗ | ✗ | ✗ | ✗ | **boolean** ([Q5](../docs/README.md#11-spec-ambiguities-and-decisions)) | ✗ | ✗ | ✗ |
+| boolean ⊕ boolean | ✗ | ✗ | ✗ | ✗ | ✗ | **boolean** ([Q5](../docs/README.md#11-spec-ambiguities-and-decisions)) | ✗ | Boolean | Boolean |
 | array ⊕ array | Array *(renumbered)* | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
 | tuple ⊕ tuple | Tuple *(no duplicate names)* | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
 | func ⊕ func | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
@@ -194,10 +194,10 @@ which types one operator accepts.
 
 `✗` = not allowed, runtime error. `—` = not applicable (unary operators take one operand).
 The two bold cells are the project's one extension of the description's operator table
-([Q5](../Language%20D.md#11-spec-ambiguities-and-decisions)). Division by zero is a
-runtime error in every numeric cell ([Q6](../Language%20D.md#11-spec-ambiguities-and-decisions));
+([Q5](../docs/README.md#11-spec-ambiguities-and-decisions)). Division by zero is a
+runtime error in every numeric cell ([Q6](../docs/README.md#11-spec-ambiguities-and-decisions));
 an integer result outside 64 bits is a runtime error
-([Q27](../Language%20D.md#11-spec-ambiguities-and-decisions)).
+([Q27](../docs/README.md#11-spec-ambiguities-and-decisions)).
 
 ---
 
@@ -229,10 +229,10 @@ iterations, with an answer at the end that is either right or wrong.
 
 Three things a normal language provides are missing from Language D — no modulo, no way
 to ask an array for its size, and no short-circuit `and`/`or`
-([Q29](../Language%20D.md#11-spec-ambiguities-and-decisions)). Every custom program works
+([Q29](../docs/README.md#11-spec-ambiguities-and-decisions)). Every custom program works
 around them the same way; the idioms are written out once in
 [Custom.md](custom/Custom.md#idioms-these-programs-need). Recursion and closures are
-available ([Q19](../Language%20D.md#11-spec-ambiguities-and-decisions)), and
+available ([Q19](../docs/README.md#11-spec-ambiguities-and-decisions)), and
 [01-fibonacci](custom/01-fibonacci), [02-factorial](custom/02-factorial) and
 [16-recursion-and-closures](custom/16-recursion-and-closures) use them.
 
@@ -240,7 +240,7 @@ available ([Q19](../Language%20D.md#11-spec-ambiguities-and-decisions)), and
 
 ## Index D — by decision
 
-Start from a decision in [Language D.md §11](../Language%20D.md#11-spec-ambiguities-and-decisions),
+Start from a decision in [Language D.md §11](../docs/README.md#11-spec-ambiguities-and-decisions),
 find the tests that pin it down. Block-level `9xx` rows give the full ID lists.
 
 | Decision | Verified in |
@@ -294,7 +294,7 @@ find the tests that pin it down. Block-level `9xx` rows give the full ID lists.
 
 Every program in this suite has its data hard-coded, because the language has **no way
 to read any** — `print` is the only I/O construct, and
-[Q21](../Language%20D.md#11-spec-ambiguities-and-decisions) keeps it that way. A test is
+[Q21](../docs/README.md#11-spec-ambiguities-and-decisions) keeps it that way. A test is
 therefore a single source file, never a (program, stdin) pair, and the suite needs no
 fixture files. The options that were considered are kept in
 [Custom.md](custom/Custom.md#resolved-question-do-we-need-to-read-input).

@@ -1,7 +1,7 @@
 # Block 10 — Logical Operations `and` `or` `xor` `not`
 
 Prefix `T-LOG` · Index: [Tests.md](Tests.md) · Conventions: [IDs](Tests.md#test-ids), [type matrix](Tests.md#type-matrix-convention)
-Spec: [§8.7 Logical operations](../Language%20D.md#87-logical-operations), [§8.8 Unary negation](../Language%20D.md#88-unary-negation)
+Spec: [§8.7 Logical operations](../docs/README.md#87-logical-operations), [§8.8 Unary negation](../docs/README.md#88-unary-negation)
 
 **Program**: [`10-op-logical`](10-op-logical) — every runnable test of this block composed into one program, negatives listed commented out at the end.
 
@@ -94,7 +94,7 @@ Rows = left operand, columns = right operand. Identical for `and`, `or` and `xor
 
 | ID | Program | Expected |
 |---|---|---|
-| T-LOG-201 | `print true or false and false` | `false` — `Expression : Relation { ( or \| and \| xor ) Relation }` puts all three at **one** level, left to right: `(true or false) and false` ([Q30](../Language%20D.md#11-spec-ambiguities-and-decisions)) |
+| T-LOG-201 | `print true or false and false` | `false` — `Expression : Relation { ( or \| and \| xor ) Relation }` puts all three at **one** level, left to right: `(true or false) and false` ([Q30](../docs/README.md#11-spec-ambiguities-and-decisions)) |
 | T-LOG-202 | `print true and false or true` | `true` — left to right: `(true and false) or true` |
 | T-LOG-203 | `print true or (false and false)` | `true` — parentheses override |
 | T-LOG-204 | `print 1 < 2 and 3 > 4` | `false` — comparison binds tighter than the logical level |
@@ -103,7 +103,7 @@ Rows = left operand, columns = right operand. Identical for `and`, `or` and `xor
 
 ## 4xx — Evaluation order
 
-No short-circuiting ([Q29](../Language%20D.md#11-spec-ambiguities-and-decisions)):
+No short-circuiting ([Q29](../docs/README.md#11-spec-ambiguities-and-decisions)):
 both operands are always evaluated, and both must be boolean.
 
 | ID | Program | Expected |
@@ -137,16 +137,16 @@ both operands are always evaluated, and both must be boolean.
 | T-LOG-512 | `print not (func => 0)` | runtime error |
 | T-LOG-513 | `print not none` | runtime error — `none` cannot act as an operand |
 | T-LOG-514 | `print not (1 < 2)` | `false` — a parenthesised comparison is a valid operand |
-| T-LOG-515 | `var b := true` <br> `print not b` | `false` — `not` on a bare reference, derivable by the corrected grammar ([Q4](../Language%20D.md#11-spec-ambiguities-and-decisions)) |
+| T-LOG-515 | `var b := true` <br> `print not b` | `false` — `not` on a bare reference, derivable by the corrected grammar ([Q4](../docs/README.md#11-spec-ambiguities-and-decisions)) |
 | T-LOG-516 | `var b := true` <br> `print not (b)` | `false` — the parenthesised form, also fine |
 | T-LOG-517 | `print not not true` | `true` — prefixes stack |
-| T-LOG-518 | `var a := 1` <br> `print not a is int` | `false` — `not (a is int)`: `is` is inside the operand ([Q20](../Language%20D.md#11-spec-ambiguities-and-decisions)) |
+| T-LOG-518 | `var a := 1` <br> `print not a is int` | `false` — `not (a is int)`: `is` is inside the operand ([Q20](../docs/README.md#11-spec-ambiguities-and-decisions)) |
 | T-LOG-519 | `var t := [true]` <br> `print not t[1]` | `false` — the accessor binds before the prefix |
 
 ## 9xx — Decided
 
 | ID | Question | Decision | Verified by |
 |---|---|---|---|
-| T-LOG-901 | [Q29](../Language%20D.md#11-spec-ambiguities-and-decisions) — are `and` and `or` short-circuiting? | No. Both operands are always evaluated and type-checked. | `T-LOG-401`–`T-LOG-405`, `T-LOG-111` |
-| T-LOG-902 | [Q30](../Language%20D.md#11-spec-ambiguities-and-decisions) — is `and` really at the same level as `or` and `xor`? | Yes, as the grammar states; left to right. | `T-LOG-201`, `T-LOG-206` |
-| T-LOG-903 | [Q4](../Language%20D.md#11-spec-ambiguities-and-decisions) — `not x` on a bare reference. | Derivable; grammar corrected. | `T-LOG-515`, `T-LOG-517`–`T-LOG-519` |
+| T-LOG-901 | [Q29](../docs/README.md#11-spec-ambiguities-and-decisions) — are `and` and `or` short-circuiting? | No. Both operands are always evaluated and type-checked. | `T-LOG-401`–`T-LOG-405`, `T-LOG-111` |
+| T-LOG-902 | [Q30](../docs/README.md#11-spec-ambiguities-and-decisions) — is `and` really at the same level as `or` and `xor`? | Yes, as the grammar states; left to right. | `T-LOG-201`, `T-LOG-206` |
+| T-LOG-903 | [Q4](../docs/README.md#11-spec-ambiguities-and-decisions) — `not x` on a bare reference. | Derivable; grammar corrected. | `T-LOG-515`, `T-LOG-517`–`T-LOG-519` |

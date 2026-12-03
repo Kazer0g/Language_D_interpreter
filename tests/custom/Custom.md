@@ -9,7 +9,7 @@ end that is either right or wrong.
 Each file is a complete program with no extension, runnable as-is. Expected output is in
 `// expect` comments beside the code.
 
-Suite index: [../Tests.md](../Tests.md) · Spec: [../../Language D.md](../../Language%20D.md)
+Suite index: [../Tests.md](../Tests.md) · Spec: [../../Language D.md](../../docs/README.md)
 
 ---
 
@@ -32,10 +32,10 @@ Suite index: [../Tests.md](../Tests.md) · Spec: [../../Language D.md](../../Lan
 | 13  | [13-fizzbuzz](13-fizzbuzz)                             | FizzBuzz to 20, category counts to 100                                      | divisibility without modulo, `if/else` chains, `xor` |
 | 14  | [14-collatz-and-powers](14-collatz-and-powers)         | Collatz sequences and step counts, fast exponentiation, integer square root | parity without modulo, halving, running maximum      |
 | 15  | [15-string-building](15-string-building)               | repeat, join, framed banner                                                 | `String + String` in a loop, strings in composites   |
-| 16  | [16-recursion-and-closures](16-recursion-and-closures) | recursive gcd, power, sum and depth; counters; function factories           | recursion, closures by reference, captured locals ([Q19](../../Language%20D.md#11-spec-ambiguities-and-decisions)) |
+| 16  | [16-recursion-and-closures](16-recursion-and-closures) | recursive gcd, power, sum and depth; counters; function factories           | recursion, closures by reference, captured locals ([Q19](../../docs/README.md#11-spec-ambiguities-and-decisions)) |
 
 Each program's `expect` comments use the decided output format
-([Q15](../../Language%20D.md#11-spec-ambiguities-and-decisions)): one space between the
+([Q15](../../docs/README.md#11-spec-ambiguities-and-decisions)): one space between the
 values of a `print`, reals always with a `.`, arrays as `[1, 2]`.
 
 ---
@@ -53,7 +53,7 @@ works around them the same way, so the workaround is worth knowing once.
 d * (n / d) = n
 ```
 
-because `Integer / Integer` rounds down ([§8.4](../../Language%20D.md#84-division)). Used
+because `Integer / Integer` rounds down ([§8.4](../../docs/README.md#84-division)). Used
 in [04-primes](04-primes), [13-fizzbuzz](13-fizzbuzz),
 [14-collatz-and-powers](14-collatz-and-powers). The remainder itself is
 `n - (n / d) * d`, used in [03-gcd-euclid](03-gcd-euclid).
@@ -72,13 +72,13 @@ end
 Every array program opens with this. A function that filters an array has to return the
 new count alongside the new array — [11-higher-order-functions](11-higher-order-functions)
 returns a tuple `{items, count}` for exactly that reason. Since a missing key reads as
-`none` ([Q8](../../Language%20D.md#11-spec-ambiguities-and-decisions)), a dense array
+`none` ([Q8](../../docs/README.md#11-spec-ambiguities-and-decisions)), a dense array
 can also be walked with `while not (a[i] is none)`, which
 [16-recursion-and-closures](16-recursion-and-closures) does.
 
 ### `and` does not short-circuit
 
-Decided ([Q29](../../Language%20D.md#11-spec-ambiguities-and-decisions)): both operands
+Decided ([Q29](../../docs/README.md#11-spec-ambiguities-and-decisions)): both operands
 are always evaluated. The usual insertion sort inner loop
 
 ```d
@@ -86,14 +86,14 @@ while j >= 1 and a[j] > key loop        // NOT used here
 ```
 
 reads `a[0]` when `j` reaches 0; that yields `none`
-([Q8](../../Language%20D.md#11-spec-ambiguities-and-decisions)), and `none > key` is a
+([Q8](../../docs/README.md#11-spec-ambiguities-and-decisions)), and `none > key` is a
 runtime error. [06-insertion-sort](06-insertion-sort) uses an explicit flag instead, and
 says so. The general shape is: test the guard first, then the element, in two steps.
 
 ### `not x` and `-x` — allowed, and the parenthesised form still used
 
 The grammar as written could not derive `not flag` or `-x`; the corrected grammar can
-([Q4](../../Language%20D.md#11-spec-ambiguities-and-decisions)). The programs written
+([Q4](../../docs/README.md#11-spec-ambiguities-and-decisions)). The programs written
 before that decision use `not (flag)` and `0 - x`, which remain valid and are left as
 they are; [16-recursion-and-closures](16-recursion-and-closures), written after it,
 uses the bare forms.
@@ -103,20 +103,20 @@ uses the bare forms.
 ## Decisions these programs rely on
 
 If a program misbehaves, check these first — each is a decision in
-[Language D.md §11](../../Language%20D.md#11-spec-ambiguities-and-decisions), and an
+[Language D.md §11](../../docs/README.md#11-spec-ambiguities-and-decisions), and an
 interpreter that implements it differently will fail here before it fails anywhere else.
 
 | Behaviour | Where it shows | Decision |
 |---|---|---|
-| `//` line comments | every file | [Q16](../../Language%20D.md#11-spec-ambiguities-and-decisions) |
-| a function body sees, and may assign, variables of the enclosing scope | [16-recursion-and-closures](16-recursion-and-closures) (counters, factories); the older programs pass everything as parameters and work either way | [Q19](../../Language%20D.md#11-spec-ambiguities-and-decisions) |
-| recursion | [01-fibonacci](01-fibonacci), [02-factorial](02-factorial), [16-recursion-and-closures](16-recursion-and-closures) | [Q19](../../Language%20D.md#11-spec-ambiguities-and-decisions) |
-| a descending range like `1..0` runs zero times | [02-factorial](02-factorial), [09-reverse-and-palindrome](09-reverse-and-palindrome), [15-string-building](15-string-building) | [Q37](../../Language%20D.md#11-spec-ambiguities-and-decisions) |
-| `Integer / Integer` floors | not relied on — every division here has positive operands | [Q7](../../Language%20D.md#11-spec-ambiguities-and-decisions) |
-| arrays alias on assignment | avoided by the older programs (arrays are mutated in place, never copied and then mutated); used deliberately in [16-recursion-and-closures](16-recursion-and-closures) | [Q26](../../Language%20D.md#11-spec-ambiguities-and-decisions) |
-| a missing array key reads as `none` | [16-recursion-and-closures](16-recursion-and-closures) walks arrays with `is none` | [Q8](../../Language%20D.md#11-spec-ambiguities-and-decisions) |
-| `print` renders reals as `4.2`, separates values with one space | every `expect` comment involving a real or several values | [Q15](../../Language%20D.md#11-spec-ambiguities-and-decisions) |
-| `"a" = "b"` is a valid comparison | [12-tuple-records](12-tuple-records), [15-string-building](15-string-building) note where a string comparison would have helped; they were written before the decision and still select by number | [Q5](../../Language%20D.md#11-spec-ambiguities-and-decisions) |
+| `//` line comments | every file | [Q16](../../docs/README.md#11-spec-ambiguities-and-decisions) |
+| a function body sees, and may assign, variables of the enclosing scope | [16-recursion-and-closures](16-recursion-and-closures) (counters, factories); the older programs pass everything as parameters and work either way | [Q19](../../docs/README.md#11-spec-ambiguities-and-decisions) |
+| recursion | [01-fibonacci](01-fibonacci), [02-factorial](02-factorial), [16-recursion-and-closures](16-recursion-and-closures) | [Q19](../../docs/README.md#11-spec-ambiguities-and-decisions) |
+| a descending range like `1..0` runs zero times | [02-factorial](02-factorial), [09-reverse-and-palindrome](09-reverse-and-palindrome), [15-string-building](15-string-building) | [Q37](../../docs/README.md#11-spec-ambiguities-and-decisions) |
+| `Integer / Integer` floors | not relied on — every division here has positive operands | [Q7](../../docs/README.md#11-spec-ambiguities-and-decisions) |
+| arrays alias on assignment | avoided by the older programs (arrays are mutated in place, never copied and then mutated); used deliberately in [16-recursion-and-closures](16-recursion-and-closures) | [Q26](../../docs/README.md#11-spec-ambiguities-and-decisions) |
+| a missing array key reads as `none` | [16-recursion-and-closures](16-recursion-and-closures) walks arrays with `is none` | [Q8](../../docs/README.md#11-spec-ambiguities-and-decisions) |
+| `print` renders reals as `4.2`, separates values with one space | every `expect` comment involving a real or several values | [Q15](../../docs/README.md#11-spec-ambiguities-and-decisions) |
+| `"a" = "b"` is a valid comparison | [12-tuple-records](12-tuple-records), [15-string-building](15-string-building) note where a string comparison would have helped; they were written before the decision and still select by number | [Q5](../../docs/README.md#11-spec-ambiguities-and-decisions) |
 
 ---
 
@@ -127,7 +127,7 @@ any. The statement list is `Declaration | Assignment | If | IfShort | Loop | Exi
 Return | Print` — `print` is the only I/O construct, and there is no `read`, no `input`,
 no command-line arguments, and no file access anywhere in the grammar or the type system.
 
-**Decision ([Q21](../../Language%20D.md#11-spec-ambiguities-and-decisions)): option A,
+**Decision ([Q21](../../docs/README.md#11-spec-ambiguities-and-decisions)): option A,
 no input.** Programs are closed; a test is a single source file; the suite needs no
 fixture files. The options that were weighed are kept below for the record.
 

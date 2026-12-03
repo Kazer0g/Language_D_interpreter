@@ -234,6 +234,7 @@ private:
             fail(callExpression->line, callExpression->column,
                  "function argument count mismatch");
         auto callScope = make_shared<Environment>();
+        
         callScope->parent = callee.function->closure;
         for (size_t index = 0; index < arguments.size(); ++index)
             callScope->values[function->names[index]] = arguments[index];

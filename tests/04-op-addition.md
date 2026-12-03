@@ -1,7 +1,7 @@
 # Block 04 — Addition `+`
 
 Prefix `T-ADD` · Index: [Tests.md](Tests.md) · Conventions: [IDs](Tests.md#test-ids), [type matrix](Tests.md#type-matrix-convention)
-Spec: [§8.1 Addition](../Language%20D.md#81-addition)
+Spec: [§8.1 Addition](../docs/README.md#81-addition)
 
 **Program**: [`04-op-addition`](04-op-addition) — every runnable test of this block composed into one program, negatives listed commented out at the end.
 
@@ -114,8 +114,8 @@ One test per allowed cell of the grid.
 | T-ADD-402 | `print [] + [1]` | `[1]` |
 | T-ADD-403 | `print [1] + []` | `[1]` |
 | T-ADD-404 | `print "" + "a"` | `a` — empty string is the identity |
-| T-ADD-405 | `var t := []` <br> `t[10] := 1` <br> `print t + [2]` | `[1, 2]` — sparse keys are renumbered on concatenation ([Q9](../Language%20D.md#11-spec-ambiguities-and-decisions)) |
-| T-ADD-406 | `print {a := 1} + {a := 2}` | runtime error — duplicate names ([Q10](../Language%20D.md#11-spec-ambiguities-and-decisions)) |
+| T-ADD-405 | `var t := []` <br> `t[10] := 1` <br> `print t + [2]` | `[1, 2]` — sparse keys are renumbered on concatenation ([Q9](../docs/README.md#11-spec-ambiguities-and-decisions)) |
+| T-ADD-406 | `print {a := 1} + {a := 2}` | runtime error — duplicate names ([Q10](../docs/README.md#11-spec-ambiguities-and-decisions)) |
 | T-ADD-407 | `print {1} + {2}` | `{1, 2}` — unnamed elements concatenate positionally |
 | T-ADD-408 | `print [ [1] ] + [ [2] ]` | `[[1], [2]]` — nesting is preserved, not flattened |
 | T-ADD-409 | `var t := []` <br> `t[5] := "a"; t[2] := "b"` <br> `print t + t` | `[b, a, b, a]` — both sides walked in ascending key order |
@@ -124,6 +124,6 @@ One test per allowed cell of the grid.
 
 | ID | Question | Decision | Verified by |
 |---|---|---|---|
-| T-ADD-901 | [Q9](../Language%20D.md#11-spec-ambiguities-and-decisions) — array concatenation when keys are sparse: renumber or merge? | Renumber: left values in ascending key order, then right, under keys `1..n`. | `T-ADD-405`, `T-ADD-409` |
-| T-ADD-902 | [Q10](../Language%20D.md#11-spec-ambiguities-and-decisions) — tuple concatenation producing duplicate element names. | Runtime error. | `T-ADD-406` |
-| T-ADD-903 | [Q27](../Language%20D.md#11-spec-ambiguities-and-decisions) — integer overflow. | 64-bit signed; a result outside the range is a runtime error. | `print 9223372036854775807 + 1` → runtime error |
+| T-ADD-901 | [Q9](../docs/README.md#11-spec-ambiguities-and-decisions) — array concatenation when keys are sparse: renumber or merge? | Renumber: left values in ascending key order, then right, under keys `1..n`. | `T-ADD-405`, `T-ADD-409` |
+| T-ADD-902 | [Q10](../docs/README.md#11-spec-ambiguities-and-decisions) — tuple concatenation producing duplicate element names. | Runtime error. | `T-ADD-406` |
+| T-ADD-903 | [Q27](../docs/README.md#11-spec-ambiguities-and-decisions) — integer overflow. | 64-bit signed; a result outside the range is a runtime error. | `print 9223372036854775807 + 1` → runtime error |

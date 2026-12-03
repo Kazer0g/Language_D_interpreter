@@ -1,7 +1,7 @@
 # Block 06 — Multiplication `*`
 
 Prefix `T-MUL` · Index: [Tests.md](Tests.md) · Conventions: [IDs](Tests.md#test-ids), [type matrix](Tests.md#type-matrix-convention)
-Spec: [§8.3 Multiplication](../Language%20D.md#83-multiplication)
+Spec: [§8.3 Multiplication](../docs/README.md#83-multiplication)
 
 **Program**: [`06-op-multiplication`](06-op-multiplication) — every runnable test of this block composed into one program, negatives listed commented out at the end.
 
@@ -100,6 +100,6 @@ Rows = left operand, columns = right operand.
 
 | ID | Question | Decision | Program | Expected |
 |---|---|---|---|---|
-| T-MUL-901 | [Q27](../Language%20D.md#11-spec-ambiguities-and-decisions) — integer overflow. | 64-bit signed; a result outside the range is a runtime error. | `print 4611686018427387904 * 2` | runtime error |
-| T-MUL-902 | [Q28](../Language%20D.md#11-spec-ambiguities-and-decisions) — real precision of the printed result. | IEEE double arithmetic, shortest round-trip rendering. | `print 0.1 * 3` | `0.30000000000000004` |
-| T-MUL-903 | [Q27](../Language%20D.md#11-spec-ambiguities-and-decisions) — the largest product that fits. | No error at the boundary. | `print 3037000499 * 3037000499` | `9223372030926249001` |
+| T-MUL-901 | [Q27](../docs/README.md#11-spec-ambiguities-and-decisions) — integer overflow. | 64-bit signed; a result outside the range is a runtime error. | `print 4611686018427387904 * 2` | runtime error |
+| T-MUL-902 | [Q28](../docs/README.md#11-spec-ambiguities-and-decisions) — real precision of the printed result. | IEEE double arithmetic, shortest round-trip rendering. | `print 0.1 * 3` | `0.30000000000000004` |
+| T-MUL-903 | [Q27](../docs/README.md#11-spec-ambiguities-and-decisions) — the largest product that fits. | No error at the boundary. | `print 3037000499 * 3037000499` | `9223372030926249001` |

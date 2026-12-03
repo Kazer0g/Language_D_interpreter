@@ -1,7 +1,7 @@
 # Block 11 — Type Check `is`
 
 Prefix `T-IS` · Index: [Tests.md](Tests.md) · Conventions: [IDs](Tests.md#test-ids), [type matrix](Tests.md#type-matrix-convention)
-Spec: [§8.9 Type check `is`](../Language%20D.md#89-type-check-is), [§5.7 TypeIndicator](../Language%20D.md#57-typeindicator), [§7.8 none](../Language%20D.md#78-none)
+Spec: [§8.9 Type check `is`](../docs/README.md#89-type-check-is), [§5.7 TypeIndicator](../docs/README.md#57-typeindicator), [§7.8 none](../docs/README.md#78-none)
 
 **Program**: [`11-op-type-check-is`](11-op-type-check-is) — every runnable test of this block composed into one program, negatives listed commented out at the end.
 
@@ -87,7 +87,7 @@ Rows = the value held by the variable, columns = the `TypeIndicator`. Exactly on
 | T-IS-105 | `var a := 1` <br> `print a is [1]` | syntax error — `[ ]` must be empty |
 | T-IS-106 | `var a := 1` <br> `print a is` | syntax error — an indicator is required |
 | T-IS-107 | `var a := 1, b := 2` <br> `print a is b` | syntax error — the right side is a type indicator, not an expression |
-| T-IS-108 | `print 1 is int` | `true` — `is` accepts any `Primary`, including a literal ([Q20](../Language%20D.md#11-spec-ambiguities-and-decisions)) |
+| T-IS-108 | `print 1 is int` | `true` — `is` accepts any `Primary`, including a literal ([Q20](../docs/README.md#11-spec-ambiguities-and-decisions)) |
 | T-IS-109 | `print (1 + 1) is int` | `true` — and a parenthesised expression |
 | T-IS-110 | `var a := 1` <br> `print a is int is bool` | syntax error — `is` does not chain (`Primary [ is TypeIndicator ]` is optional, not repeating) |
 | T-IS-111 | `print (1 is int) is bool` | `true` — chaining is expressed with parentheses |
@@ -130,7 +130,7 @@ value is a type check with `is`.
 | T-IS-407 | `var a` <br> `print a = 1` | runtime error |
 | T-IS-408 | `var a` <br> `print a and true` | runtime error |
 | T-IS-409 | `var a` <br> `print -(a)` | runtime error |
-| T-IS-410 | `var a` <br> `print a` | `none` — printing is not an operation on the value; it renders as `none` ([Q31](../Language%20D.md#11-spec-ambiguities-and-decisions)) |
+| T-IS-410 | `var a` <br> `print a` | `none` — printing is not an operation on the value; it renders as `none` ([Q31](../docs/README.md#11-spec-ambiguities-and-decisions)) |
 | T-IS-411 | `var a` <br> `var b := a` <br> `print b is none` | `true` — copying is not an operation either |
 | T-IS-412 | `var a := none` <br> `print a is none` | `true` — `none` is also a literal, so it can be assigned explicitly |
 | T-IS-413 | `var a := 1` <br> `a := none` <br> `print a is none` | `true` — a variable can be reset to `none` |
@@ -144,7 +144,7 @@ value is a type check with `is`.
 
 | ID | Question | Decision | Verified by |
 |---|---|---|---|
-| T-IS-901 | [Q20](../Language%20D.md#11-spec-ambiguities-and-decisions) — should `is` accept any expression, not just a `Reference`? | Any `Primary`: literal, function literal, parenthesised expression, reference. | `T-IS-108`, `T-IS-109`, `T-IS-111`, `T-IS-112` |
-| T-IS-902 | [Q31](../Language%20D.md#11-spec-ambiguities-and-decisions) — do `print` and assignment count as "operations" that `none` may not take part in? | No. Only operators, conditions, indices, range bounds and iterated aggregates reject `none`. | `T-IS-410`, `T-IS-411`, `T-IS-416`–`T-IS-418` |
-| T-IS-903 | [Q31](../Language%20D.md#11-spec-ambiguities-and-decisions) — may `none` appear inside an array or tuple literal? | Yes. | `T-IS-414`, `T-IS-415` |
+| T-IS-901 | [Q20](../docs/README.md#11-spec-ambiguities-and-decisions) — should `is` accept any expression, not just a `Reference`? | Any `Primary`: literal, function literal, parenthesised expression, reference. | `T-IS-108`, `T-IS-109`, `T-IS-111`, `T-IS-112` |
+| T-IS-902 | [Q31](../docs/README.md#11-spec-ambiguities-and-decisions) — do `print` and assignment count as "operations" that `none` may not take part in? | No. Only operators, conditions, indices, range bounds and iterated aggregates reject `none`. | `T-IS-410`, `T-IS-411`, `T-IS-416`–`T-IS-418` |
+| T-IS-903 | [Q31](../docs/README.md#11-spec-ambiguities-and-decisions) — may `none` appear inside an array or tuple literal? | Yes. | `T-IS-414`, `T-IS-415` |
 | T-IS-904 | Is there an indicator that matches "any type"? | No — the eight indicators listed are all there are. Not a decision, just the answer. | — |

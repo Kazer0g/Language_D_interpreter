@@ -1,7 +1,7 @@
 # Block 12 — Arrays
 
 Prefix `T-ARR` · Index: [Tests.md](Tests.md) · Conventions: [IDs](Tests.md#test-ids)
-Spec: [§7.5 Array](../Language%20D.md#75-array), [§6 References](../Language%20D.md#6-references-accessors)
+Spec: [§7.5 Array](../docs/README.md#75-array), [§6 References](../docs/README.md#6-references-accessors)
 
 **Program**: [`12-type-arrays`](12-type-arrays) — every runnable test of this block composed into one program, negatives listed commented out at the end.
 
@@ -41,7 +41,7 @@ Access
 
 | ID | Program | Expected |
 |---|---|---|
-| T-ARR-101 | `var a := [1,2,3]` <br> `print a[0]` | `none` — index 0 holds nothing; a missing key reads as `none`, not an error ([Q8](../Language%20D.md#11-spec-ambiguities-and-decisions)) |
+| T-ARR-101 | `var a := [1,2,3]` <br> `print a[0]` | `none` — index 0 holds nothing; a missing key reads as `none`, not an error ([Q8](../docs/README.md#11-spec-ambiguities-and-decisions)) |
 | T-ARR-102 | `var a := [1,2,3]` <br> `print a[4]` | `none` — past the last element |
 | T-ARR-103 | `var a := [1,2,3]` <br> `print a[-1]` | `none` — a negative key is just another missing key |
 | T-ARR-104 | `var a := [1,2,3]` <br> `print a[1.5]` | runtime error — the index must be an integer expression |
@@ -67,10 +67,10 @@ An array is a real associative array; neighbouring keys need not differ by one.
 | T-ARR-205 | `var a := [1,2,3]` <br> `a[2] := 9` <br> `print a[2]` | `9` — an existing element is replaced |
 | T-ARR-206 | `var a := [1,2,3]` <br> `a[4] := 4` <br> `print a[4]` | `4` — the array grows |
 | T-ARR-207 | `var a := [1]` <br> `a[1] := "s"` <br> `print a[1] is string` | `true` — an element may change type |
-| T-ARR-208 | `var a := []` <br> `a[2] := 2` <br> `print a[1]` | `none` — a gap left by a sparse write ([Q8](../Language%20D.md#11-spec-ambiguities-and-decisions)) |
+| T-ARR-208 | `var a := []` <br> `a[2] := 2` <br> `print a[1]` | `none` — a gap left by a sparse write ([Q8](../docs/README.md#11-spec-ambiguities-and-decisions)) |
 | T-ARR-209 | `var a := [1,2,3]` <br> `print a[4] is none` | `true` — the presence test |
 | T-ARR-210 | `var a := [1]` <br> `print a[5] is none` <br> `print a` | `true` then `[1]` — reading a missing key does not create it |
-| T-ARR-211 | `var t := []` <br> `t[10] := 1; t[3] := 2` <br> `print t` | `[2, 1]` — printed in ascending key order, gaps not shown ([Q32](../Language%20D.md#11-spec-ambiguities-and-decisions)) |
+| T-ARR-211 | `var t := []` <br> `t[10] := 1; t[3] := 2` <br> `print t` | `[2, 1]` — printed in ascending key order, gaps not shown ([Q32](../docs/README.md#11-spec-ambiguities-and-decisions)) |
 | T-ARR-212 | `var t := []` <br> `t[10] := 1; t[3] := 2` <br> `for v in t loop print v end` | `2` `1` — iterated in ascending key order |
 | T-ARR-213 | `var a := [1,2,3]` <br> `print a[1] + a[4]` | runtime error — the missing key reads as `none`, which cannot be an operand |
 
@@ -90,16 +90,16 @@ An array is a real associative array; neighbouring keys need not differ by one.
 |---|---|---|
 | T-ARR-401 | `var a := []` <br> `print a + []` | `[]` |
 | T-ARR-402 | `var a := [[[1]]]` <br> `print a[1][1][1]` | `1` — deep nesting |
-| T-ARR-403 | `var a := [1], b := a` <br> `b[1] := 9` <br> `print a[1]` | `9` — arrays alias on assignment ([Q26](../Language%20D.md#11-spec-ambiguities-and-decisions), [T-ASGN-203](03-assignment.md#2xx--semantics)) |
+| T-ARR-403 | `var a := [1], b := a` <br> `b[1] := 9` <br> `print a[1]` | `9` — arrays alias on assignment ([Q26](../docs/README.md#11-spec-ambiguities-and-decisions), [T-ASGN-203](03-assignment.md#2xx--semantics)) |
 | T-ARR-404 | `var a := [1,2]` <br> `print a[1] + a[2]` | `3` — elements are ordinary operands |
-| T-ARR-405 | `var a := []` <br> `print a` | `[]` — rendering of an empty array ([Q15](../Language%20D.md#11-spec-ambiguities-and-decisions)) |
+| T-ARR-405 | `var a := []` <br> `print a` | `[]` — rendering of an empty array ([Q15](../docs/README.md#11-spec-ambiguities-and-decisions)) |
 | T-ARR-406 | `print [1, "a", true, 1.5, [2], {x := 3}]` | `[1, a, true, 1.5, [2], {x := 3}]` — one rendering rule at every depth |
 
 ## 9xx — Decided
 
 | ID | Question | Decision | Verified by |
 |---|---|---|---|
-| T-ARR-901 | [Q8](../Language%20D.md#11-spec-ambiguities-and-decisions) — reading a key that was never assigned: runtime error or `none`? | `none`; reading does not create the key. | `T-ARR-101`–`T-ARR-103`, `T-ARR-208`–`T-ARR-210`, `T-ARR-213` |
-| T-ARR-902 | [Q9](../Language%20D.md#11-spec-ambiguities-and-decisions) — key handling on concatenation of sparse arrays. | Renumbered from 1. | [T-ADD-405](04-op-addition.md#4xx--edge-cases), [T-ADD-409](04-op-addition.md#4xx--edge-cases) |
+| T-ARR-901 | [Q8](../docs/README.md#11-spec-ambiguities-and-decisions) — reading a key that was never assigned: runtime error or `none`? | `none`; reading does not create the key. | `T-ARR-101`–`T-ARR-103`, `T-ARR-208`–`T-ARR-210`, `T-ARR-213` |
+| T-ARR-902 | [Q9](../docs/README.md#11-spec-ambiguities-and-decisions) — key handling on concatenation of sparse arrays. | Renumbered from 1. | [T-ADD-405](04-op-addition.md#4xx--edge-cases), [T-ADD-409](04-op-addition.md#4xx--edge-cases) |
 | T-ARR-903 | Is there a way to query the size of an array, or to delete a key? | No — neither exists; count with a loop, and `a[k] is none` tests presence. Not a decision, just the answer. | — |
-| T-ARR-904 | [Q32](../Language%20D.md#11-spec-ambiguities-and-decisions) — iteration order over sparse keys. | Ascending key order, gaps skipped; the same order for `print` and `+`. | `T-ARR-211`, `T-ARR-212` |
+| T-ARR-904 | [Q32](../docs/README.md#11-spec-ambiguities-and-decisions) — iteration order over sparse keys. | Ascending key order, gaps skipped; the same order for `print` and `+`. | `T-ARR-211`, `T-ARR-212` |

@@ -5,3 +5,5 @@ main.obj
 analyzer_tests
 analyzer_tests.exe
 analyzer_tests.obj
+/main
+.DS_Store

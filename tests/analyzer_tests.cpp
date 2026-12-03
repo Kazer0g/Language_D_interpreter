@@ -1,8 +1,8 @@
 // Standalone regression tests; build this file, not main.cpp, as the entry point.
 #include <functional>
-#include "../lexer.cpp"
-#include "../parser.cpp"
-#include "../analyzer.cpp"
+#include "../src/lexer.cpp"
+#include "../src/parser.cpp"
+#include "../src/analyzer.cpp"
 
 struct Program {
     vector<Stmt*> body;

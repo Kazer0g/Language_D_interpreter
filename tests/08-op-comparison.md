@@ -1,7 +1,7 @@
 # Block 08 — Comparisons `<` `>` `<=` `>=` `=` `/=`
 
 Prefix `T-CMP` · Index: [Tests.md](Tests.md) · Conventions: [IDs](Tests.md#test-ids), [type matrix](Tests.md#type-matrix-convention)
-Spec: [§8.5 Comparisons](../Language%20D.md#85-comparisons), [§5.2 Relation](../Language%20D.md#52-relation-comparison-level)
+Spec: [§8.5 Comparisons](../docs/README.md#85-comparisons), [§5.2 Relation](../docs/README.md#52-relation-comparison-level)
 
 **Program**: [`08-op-comparison`](08-op-comparison) — every runnable test of this block composed into one program, negatives listed commented out at the end.
 
@@ -28,7 +28,7 @@ Two consequences of that production, both tested in `3xx`:
 - it does **not repeat**, so comparisons **do not chain** (`1 < 2 < 3` is not derivable).
 
 The operand table covers **only numeric operands**. By decision
-[Q5](../Language%20D.md#11-spec-ambiguities-and-decisions) this project **extends `=`
+[Q5](../docs/README.md#11-spec-ambiguities-and-decisions) this project **extends `=`
 and `/=`** to `String = String` and `Boolean = Boolean`; the four ordering operators stay
 numeric-only, and arrays, tuples, functions and `none` are never comparable.
 
@@ -128,7 +128,7 @@ Four allowed cells × six operators.
 | T-CMP-025 | `var r := 1 < 2` <br> `print r is bool` | `true` |
 | T-CMP-026 | `var a := 1, b := 2` <br> `print a < b` | `true` — operand types are checked dynamically |
 
-### Extended cells: `=` and `/=` on strings and booleans ([Q5](../Language%20D.md#11-spec-ambiguities-and-decisions))
+### Extended cells: `=` and `/=` on strings and booleans ([Q5](../docs/README.md#11-spec-ambiguities-and-decisions))
 
 | ID | Cell | Program | Expected |
 |---|---|---|---|
@@ -153,9 +153,9 @@ six operators alike.
 | ID | Program | Expected |
 |---|---|---|
 | T-CMP-101 | `print true < false` | runtime error — no ordering of booleans |
-| T-CMP-102 | `print true = false` | `false` — boolean equality is an extended cell ([Q5](../Language%20D.md#11-spec-ambiguities-and-decisions)); kept here so the verdict change is visible |
+| T-CMP-102 | `print true = false` | `false` — boolean equality is an extended cell ([Q5](../docs/README.md#11-spec-ambiguities-and-decisions)); kept here so the verdict change is visible |
 | T-CMP-103 | `print "a" < "b"` | runtime error — no ordering of strings |
-| T-CMP-104 | `print "a" = "a"` | `true` — string equality is an extended cell ([Q5](../Language%20D.md#11-spec-ambiguities-and-decisions)) |
+| T-CMP-104 | `print "a" = "a"` | `true` — string equality is an extended cell ([Q5](../docs/README.md#11-spec-ambiguities-and-decisions)) |
 | T-CMP-105 | `print [1] = [1]` | runtime error — no array equality |
 | T-CMP-111 | `print "a" <= "a"` | runtime error — `<=` is ordering, not extended |
 | T-CMP-112 | `print true >= false` | runtime error |
@@ -196,6 +196,6 @@ six operators alike.
 
 | ID | Question | Decision | Verified by |
 |---|---|---|---|
-| T-CMP-901 | [Q5](../Language%20D.md#11-spec-ambiguities-and-decisions) — should `=` and `/=` be extended beyond numerics? | To strings and booleans only. `T-CMP-102` and `T-CMP-104` changed verdict to positive; `T-CMP-105`, `T-CMP-107`, `T-CMP-110` stay errors. | `T-CMP-027`–`T-CMP-036`, `T-CMP-101`–`T-CMP-112` |
-| T-CMP-902 | [Q28](../Language%20D.md#11-spec-ambiguities-and-decisions) — exact equality of reals after arithmetic. | IEEE doubles compare exactly; `0.1 + 0.2 = 0.3` is `false`. | `print 0.1 + 0.2 = 0.3` → `false` |
-| T-CMP-903 | [Q5](../Language%20D.md#11-spec-ambiguities-and-decisions) — comparing a boolean **expression** result. | `(1 < 2) = true` is boolean equality, allowed. | `print (1 < 2) = true` → `true` (also [T-PREC-203](18-expression-precedence.md#2xx--non-repeating-relation)) |
+| T-CMP-901 | [Q5](../docs/README.md#11-spec-ambiguities-and-decisions) — should `=` and `/=` be extended beyond numerics? | To strings and booleans only. `T-CMP-102` and `T-CMP-104` changed verdict to positive; `T-CMP-105`, `T-CMP-107`, `T-CMP-110` stay errors. | `T-CMP-027`–`T-CMP-036`, `T-CMP-101`–`T-CMP-112` |
+| T-CMP-902 | [Q28](../docs/README.md#11-spec-ambiguities-and-decisions) — exact equality of reals after arithmetic. | IEEE doubles compare exactly; `0.1 + 0.2 = 0.3` is `false`. | `print 0.1 + 0.2 = 0.3` → `false` |
+| T-CMP-903 | [Q5](../docs/README.md#11-spec-ambiguities-and-decisions) — comparing a boolean **expression** result. | `(1 < 2) = true` is boolean equality, allowed. | `print (1 < 2) = true` → `true` (also [T-PREC-203](18-expression-precedence.md#2xx--non-repeating-relation)) |

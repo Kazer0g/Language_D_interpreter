@@ -1,7 +1,7 @@
 # Block 05 — Subtraction `-`
 
 Prefix `T-SUB` · Index: [Tests.md](Tests.md) · Conventions: [IDs](Tests.md#test-ids), [type matrix](Tests.md#type-matrix-convention)
-Spec: [§8.2 Subtraction](../Language%20D.md#82-subtraction)
+Spec: [§8.2 Subtraction](../docs/README.md#82-subtraction)
 
 **Program**: [`05-op-subtraction`](05-op-subtraction) — every runnable test of this block composed into one program, negatives listed commented out at the end.
 
@@ -109,6 +109,6 @@ Rows = left operand, columns = right operand.
 
 | ID | Question | Decision | Program | Expected |
 |---|---|---|---|---|
-| T-SUB-901 | [Q27](../Language%20D.md#11-spec-ambiguities-and-decisions) — integer underflow. | 64-bit signed; a result below `-2^63` is a runtime error. | `print -9223372036854775807 - 2` | runtime error |
-| T-SUB-902 | [Q28](../Language%20D.md#11-spec-ambiguities-and-decisions) — real precision of the printed result. | IEEE double arithmetic, shortest round-trip rendering. | `print 0.3 - 0.1` | `0.19999999999999998` |
-| T-SUB-903 | [Q28](../Language%20D.md#11-spec-ambiguities-and-decisions) — a whole-valued real result. | Always printed with a `.`. | `print 2.5 - 0.5` | `2.0` |
+| T-SUB-901 | [Q27](../docs/README.md#11-spec-ambiguities-and-decisions) — integer underflow. | 64-bit signed; a result below `-2^63` is a runtime error. | `print -9223372036854775807 - 2` | runtime error |
+| T-SUB-902 | [Q28](../docs/README.md#11-spec-ambiguities-and-decisions) — real precision of the printed result. | IEEE double arithmetic, shortest round-trip rendering. | `print 0.3 - 0.1` | `0.19999999999999998` |
+| T-SUB-903 | [Q28](../docs/README.md#11-spec-ambiguities-and-decisions) — a whole-valued real result. | Always printed with a `.`. | `print 2.5 - 0.5` | `2.0` |

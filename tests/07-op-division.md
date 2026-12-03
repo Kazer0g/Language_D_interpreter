@@ -1,7 +1,7 @@
 # Block 07 — Division `/`
 
 Prefix `T-DIV` · Index: [Tests.md](Tests.md) · Conventions: [IDs](Tests.md#test-ids), [type matrix](Tests.md#type-matrix-convention)
-Spec: [§8.4 Division](../Language%20D.md#84-division)
+Spec: [§8.4 Division](../docs/README.md#84-division)
 
 **Program**: [`07-op-division`](07-op-division) — every runnable test of this block composed into one program, negatives listed commented out at the end.
 
@@ -92,7 +92,7 @@ The behaviour that separates `/` from the other arithmetic operators.
 | T-DIV-202 | `print 1 / 2` | `0` |
 | T-DIV-203 | `print 9 / 10` | `0` |
 | T-DIV-204 | `print 7 / 2.0` | `3.5` — one Real operand suppresses the rounding |
-| T-DIV-205 | `print -7 / 2` | `-4` — floor toward negative infinity ([Q7](../Language%20D.md#11-spec-ambiguities-and-decisions)) |
+| T-DIV-205 | `print -7 / 2` | `-4` — floor toward negative infinity ([Q7](../docs/README.md#11-spec-ambiguities-and-decisions)) |
 | T-DIV-206 | `print 7 / -2` | `-4` — floor |
 | T-DIV-207 | `print -7 / -2` | `3` |
 | T-DIV-208 | `print 6 / 3` | `2` — exact division is unaffected |
@@ -111,7 +111,7 @@ The behaviour that separates `/` from the other arithmetic operators.
 
 ## 4xx — Division by zero
 
-Every form is a runtime error ([Q6](../Language%20D.md#11-spec-ambiguities-and-decisions));
+Every form is a runtime error ([Q6](../docs/README.md#11-spec-ambiguities-and-decisions));
 the language has no infinities or NaN.
 
 | ID | Program | Expected |
@@ -128,6 +128,6 @@ the language has no infinities or NaN.
 
 | ID | Question | Decision | Verified by |
 |---|---|---|---|
-| T-DIV-901 | [Q6](../Language%20D.md#11-spec-ambiguities-and-decisions) — division by zero: runtime error, or a special real value? | Runtime error, integer and real alike. | `T-DIV-401`–`T-DIV-407` |
-| T-DIV-902 | [Q7](../Language%20D.md#11-spec-ambiguities-and-decisions) — "round down" for negative results: floor or truncation? | Floor. | `T-DIV-205`–`T-DIV-207`, `T-DIV-209`, `T-DIV-210` |
-| T-DIV-903 | [Q27](../Language%20D.md#11-spec-ambiguities-and-decisions) — the one integer division that overflows. | `-9223372036854775807 - 1` divided by `-1` is a runtime error. | `print (-9223372036854775807 - 1) / -1` → runtime error |
+| T-DIV-901 | [Q6](../docs/README.md#11-spec-ambiguities-and-decisions) — division by zero: runtime error, or a special real value? | Runtime error, integer and real alike. | `T-DIV-401`–`T-DIV-407` |
+| T-DIV-902 | [Q7](../docs/README.md#11-spec-ambiguities-and-decisions) — "round down" for negative results: floor or truncation? | Floor. | `T-DIV-205`–`T-DIV-207`, `T-DIV-209`, `T-DIV-210` |
+| T-DIV-903 | [Q27](../docs/README.md#11-spec-ambiguities-and-decisions) — the one integer division that overflows. | `-9223372036854775807 - 1` divided by `-1` is a runtime error. | `print (-9223372036854775807 - 1) / -1` → runtime error |

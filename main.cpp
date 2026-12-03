@@ -1,10 +1,10 @@
 // Single-translation-unit build order: lexer -> parser -> analyzer -> runtime -> interpreter.
 // Default invocation executes the validated program; --ast and --before-after inspect trees.
-#include "lexer.cpp"
-#include "parser.cpp"
-#include "analyzer.cpp"
-#include "runtime.cpp"
-#include "interpreter.cpp"
+#include "src/lexer.cpp"
+#include "src/parser.cpp"
+#include "src/analyzer.cpp"
+#include "src/runtime.cpp"
+#include "src/interpreter.cpp"
 
 #ifdef _WIN32
 #define NOMINMAX

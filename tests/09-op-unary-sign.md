@@ -1,7 +1,7 @@
 # Block 09 — Unary Plus and Minus `+` `-`
 
 Prefix `T-UNS` · Index: [Tests.md](Tests.md) · Conventions: [IDs](Tests.md#test-ids), [type matrix](Tests.md#type-matrix-convention)
-Spec: [§8.6 Unary plus and minus](../Language%20D.md#86-unary-plus-and-minus), [§5.5 Unary](../Language%20D.md#55-unary)
+Spec: [§8.6 Unary plus and minus](../docs/README.md#86-unary-plus-and-minus), [§5.5 Unary](../docs/README.md#55-unary)
 
 **Program**: [`09-op-unary-sign`](09-op-unary-sign) — every runnable test of this block composed into one program, negatives listed commented out at the end.
 
@@ -29,7 +29,7 @@ Primary
 
 As written, `Primary` did not include `Reference`, so `-x` for a variable `x` was not
 derivable. The grammar is corrected by
-[Q4](../Language%20D.md#11-spec-ambiguities-and-decisions): a prefix operator applies to
+[Q4](../docs/README.md#11-spec-ambiguities-and-decisions): a prefix operator applies to
 any `Unary`, so `-x`, `-t[1]` and `- -5` all parse. The `3xx` tests verify that.
 
 ## Result grid
@@ -86,14 +86,14 @@ One operand, so a single column.
 | T-UNS-204 | `print 5 + -3` | `2` |
 | T-UNS-205 | `print -2 < 0` | `true` — unary binds tighter than the comparison |
 | T-UNS-206 | `print -(2 + 3) * 2` | `-10` |
-| T-UNS-207 | `print - -5` | `5` — prefixes stack: `Unary : [ + \| - \| not ] Unary` ([Q4](../Language%20D.md#11-spec-ambiguities-and-decisions)) |
+| T-UNS-207 | `print - -5` | `5` — prefixes stack: `Unary : [ + \| - \| not ] Unary` ([Q4](../docs/README.md#11-spec-ambiguities-and-decisions)) |
 | T-UNS-208 | `print -+-5` | `5` — three stacked prefixes |
-| T-UNS-209 | `var a := 5` <br> `print -a is int` | runtime error — a prefix applies to the whole `Unary` after it and `is` is inside that operand, so this is `-(a is int)`: unary minus on a boolean ([Q20](../Language%20D.md#11-spec-ambiguities-and-decisions)) |
+| T-UNS-209 | `var a := 5` <br> `print -a is int` | runtime error — a prefix applies to the whole `Unary` after it and `is` is inside that operand, so this is `-(a is int)`: unary minus on a boolean ([Q20](../docs/README.md#11-spec-ambiguities-and-decisions)) |
 | T-UNS-210 | `var a := 5` <br> `print (-a) is int` | `true` — parenthesise to test the negated value |
 
 ## 3xx — Unary on a reference
 
-Derivable by the corrected grammar ([Q4](../Language%20D.md#11-spec-ambiguities-and-decisions)).
+Derivable by the corrected grammar ([Q4](../docs/README.md#11-spec-ambiguities-and-decisions)).
 
 | ID | Program | Expected |
 |---|---|---|
@@ -109,6 +109,6 @@ Derivable by the corrected grammar ([Q4](../Language%20D.md#11-spec-ambiguities-
 
 | ID | Question | Decision | Verified by |
 |---|---|---|---|
-| T-UNS-901 | [Q4](../Language%20D.md#11-spec-ambiguities-and-decisions) — should `Primary` include `Reference`, or `Unary` be `[ + \| - \| not ] Unary`? | Both: `Unary : [ + \| - \| not ] Unary \| Primary [ is TypeIndicator ]` and `Primary` gains `Reference`. | `T-UNS-301`, `T-UNS-304`–`T-UNS-307` |
+| T-UNS-901 | [Q4](../docs/README.md#11-spec-ambiguities-and-decisions) — should `Primary` include `Reference`, or `Unary` be `[ + \| - \| not ] Unary`? | Both: `Unary : [ + \| - \| not ] Unary \| Primary [ is TypeIndicator ]` and `Primary` gains `Reference`. | `T-UNS-301`, `T-UNS-304`–`T-UNS-307` |
 | T-UNS-902 | Is `- -5` derivable without parentheses? | Yes — prefixes stack. | `T-UNS-207`, `T-UNS-208` |
-| T-UNS-903 | [Q20](../Language%20D.md#11-spec-ambiguities-and-decisions) — how a prefix and `is` combine. | `is` is inside the operand: `-a is int` = `-(a is int)`. | `T-UNS-209`, `T-UNS-210` |
+| T-UNS-903 | [Q20](../docs/README.md#11-spec-ambiguities-and-decisions) — how a prefix and `is` combine. | `is` is inside the operand: `-a is int` = `-(a is int)`. | `T-UNS-209`, `T-UNS-210` |

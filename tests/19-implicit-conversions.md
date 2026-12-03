@@ -1,7 +1,7 @@
 # Block 19 — Implicit Type Conversions
 
 Prefix `T-CONV` · Index: [Tests.md](Tests.md) · Conventions: [IDs](Tests.md#test-ids), [type matrix](Tests.md#type-matrix-convention)
-Spec: [§9 Implicit Type Conversions](../Language%20D.md#9-implicit-type-conversions)
+Spec: [§9 Implicit Type Conversions](../docs/README.md#9-implicit-type-conversions)
 
 **Program**: [`19-implicit-conversions`](19-implicit-conversions) — every runnable test of this block composed into one program, negatives listed commented out at the end.
 
@@ -71,7 +71,7 @@ actual type rather than a compatible one.
 | T-CONV-302 | `var a := 1.0` <br> `print a is int` | `false` — even a whole real is not an integer |
 | T-CONV-303 | `var a := 2.0 + 1.0` <br> `print a is int` | `false` — a whole result stays Real |
 | T-CONV-304 | `var a := [1,2,3]` <br> `print a[1.0]` | runtime error — an index is not narrowed to an integer |
-| T-CONV-305 | `for i in 1.0..3.0 loop print i end` | runtime error — range bounds are not narrowed ([Q12](../Language%20D.md#11-spec-ambiguities-and-decisions)) |
+| T-CONV-305 | `for i in 1.0..3.0 loop print i end` | runtime error — range bounds are not narrowed ([Q12](../docs/README.md#11-spec-ambiguities-and-decisions)) |
 | T-CONV-306 | `var t := {a := 1}` <br> `print t.1` | `1` — a position is an integer literal; `t.1.0` would be a syntax error, there is nothing to narrow |
 
 ## 4xx — Conversions that do *not* happen
@@ -88,8 +88,8 @@ actual type rather than a compatible one.
 | T-CONV-408 | `print 1 = "1"` | runtime error — no conversion before comparison |
 | T-CONV-409 | `var n` <br> `print n + 0` | runtime error — `none` is never converted |
 | T-CONV-410 | `print [1] + {a := 1}` | runtime error — array and tuple do not convert into each other |
-| T-CONV-411 | `if 1 then print "y" end` | runtime error — a non-boolean condition is not converted ([Q34](../Language%20D.md#11-spec-ambiguities-and-decisions), [T-IF-901](15-stmt-conditionals.md#9xx--decided)) |
-| T-CONV-412 | `print "a" = 1` | runtime error — no conversion for the extended equality either ([Q5](../Language%20D.md#11-spec-ambiguities-and-decisions)) |
+| T-CONV-411 | `if 1 then print "y" end` | runtime error — a non-boolean condition is not converted ([Q34](../docs/README.md#11-spec-ambiguities-and-decisions), [T-IF-901](15-stmt-conditionals.md#9xx--decided)) |
+| T-CONV-412 | `print "a" = 1` | runtime error — no conversion for the extended equality either ([Q5](../docs/README.md#11-spec-ambiguities-and-decisions)) |
 | T-CONV-413 | `print true = 1` | runtime error — boolean and integer never convert |
 | T-CONV-414 | `print 1, "1"` | `1 1` — `print` renders both the same way but they stay different values |
 | T-CONV-415 | `print 1 = 1.0, 1 is int, 1.0 is real` | `true true true` — widening compares them equal without changing either's type |
@@ -98,7 +98,7 @@ actual type rather than a compatible one.
 
 | ID | Question | Decision | Verified by |
 |---|---|---|---|
-| T-CONV-901 | Is integer → real widening the only implicit conversion? | Yes ([§9](../Language%20D.md#9-implicit-type-conversions)). | the whole `4xx` section |
-| T-CONV-902 | [Q15](../Language%20D.md#11-spec-ambiguities-and-decisions) — does `print` convert values to strings? | It renders them; no string value is created and no other operation sees a conversion. | `T-CONV-414`, [T-PRN-4xx](17-stmt-print.md#4xx--output-format-q15) |
-| T-CONV-903 | [Q34](../Language%20D.md#11-spec-ambiguities-and-decisions) — does a condition context convert its operand to boolean? | No; runtime error. | `T-CONV-411` |
-| T-CONV-904 | [Q27](../Language%20D.md#11-spec-ambiguities-and-decisions) — precision loss when a large integer is widened to real. | Rounds to the nearest double, silently. | `print 9007199254740993 + 0.0` → `9007199254740992.0` |
+| T-CONV-901 | Is integer → real widening the only implicit conversion? | Yes ([§9](../docs/README.md#9-implicit-type-conversions)). | the whole `4xx` section |
+| T-CONV-902 | [Q15](../docs/README.md#11-spec-ambiguities-and-decisions) — does `print` convert values to strings? | It renders them; no string value is created and no other operation sees a conversion. | `T-CONV-414`, [T-PRN-4xx](17-stmt-print.md#4xx--output-format-q15) |
+| T-CONV-903 | [Q34](../docs/README.md#11-spec-ambiguities-and-decisions) — does a condition context convert its operand to boolean? | No; runtime error. | `T-CONV-411` |
+| T-CONV-904 | [Q27](../docs/README.md#11-spec-ambiguities-and-decisions) — precision loss when a large integer is widened to real. | Rounds to the nearest double, silently. | `print 9007199254740993 + 0.0` → `9007199254740992.0` |

@@ -1,6 +1,6 @@
 # Language D — Specification
 
-Dynamic, interpreted language. Source: [Project D.pdf](demos/presentations/Project%20D.pdf).
+Dynamic, interpreted language. Source: [Project D.pdf](../demos/presentations/Project%20D.pdf).
 
 Every topic below is given as **General form** (the production/rule exactly as the
 description states it) followed by an **Example**, and a **Tests** link to the block
@@ -8,7 +8,7 @@ of the test suite that verifies it. Where the description is silent or contradic
 itself, a **Decision** paragraph states what this project does; every decision is
 numbered and collected in [§11](#11-spec-ambiguities-and-decisions).
 
-Test suite index: [tests/Tests.md](tests/Tests.md)
+Test suite index: [tests/Tests.md](../tests/Tests.md)
 
 For a walkthrough of the components, functions, and algorithms, see
 [ARCHITECTURE.md](ARCHITECTURE.md) (in Russian).
@@ -41,7 +41,7 @@ main --before-after program.d  # print AST before/after optimization and counter
 main --tokens program.d        # lexer output only
 ```
 
-[analyzer.cpp](analyzer.cpp) makes two passes. The first does not modify the AST:
+[analyzer.cpp](../src/analyzer.cpp) makes two passes. The first does not modify the AST:
 
 1. **Keyword context:** `exit` needs an enclosing loop in the current function;
    `return` needs an enclosing function. A nested function starts a fresh loop context.
@@ -66,10 +66,10 @@ as specified in Q24. The three former parser placement checks now report
 `Semantic error at line:column`; grammar violations still report `Syntax error`.
 
 Find lexer, parser, and analyzer examples and materials for the presentation in
-[demos/](demos/README.md). The guide includes commands, expected results, and
+[demos/](../demos/README.md). The guide includes commands, expected results, and
 a walkthrough of the code from source text to optimized AST.
 
-Analyzer regression tests: [tests/analyzer_tests.cpp](tests/analyzer_tests.cpp).
+Analyzer regression tests: [tests/analyzer_tests.cpp](../tests/analyzer_tests.cpp).
 Build and run with:
 
 ```text
@@ -150,7 +150,7 @@ print a + b
   the program before execution. A **runtime error** is raised when the offending statement
   executes and aborts the program; output already produced stays.
 
-**Tests** → [01-lexical-and-literals.md](tests/01-lexical-and-literals.md) (`T-LEX-3xx` separators)
+**Tests** → [01-lexical-and-literals.md](../tests/01-lexical-and-literals.md) (`T-LEX-3xx` separators)
 
 ---
 
@@ -194,9 +194,9 @@ b := "now a string"         // the type of a variable is not fixed
 [Q25](#11-spec-ambiguities-and-decisions), [Q26](#11-spec-ambiguities-and-decisions)):
 
 - `IDENT` (the name in `VariableDefinition`) can never start with a digit — `var 1a := 1`
-  is a syntax error ([T-LEX-405](tests/01-lexical-and-literals.md#4xx--identifiers)),
+  is a syntax error ([T-LEX-405](../tests/01-lexical-and-literals.md#4xx--identifiers)),
   caught by the lexer before the declaration is even reached — even before an
-  independently-bad initialiser is looked at ([T-DECL-108](tests/02-declarations-and-scope.md#1xx--invalid-declarations)).
+  independently-bad initialiser is looked at ([T-DECL-108](../tests/02-declarations-and-scope.md#1xx--invalid-declarations)).
 - The initialiser is evaluated **before** the new name is introduced, so
   `var x := x + 1` in a nested scope reads the enclosing `x`.
 - Declaring a name that already exists in the same scope is a **runtime error**, raised
@@ -205,7 +205,7 @@ b := "now a string"         // the type of a variable is not fixed
   change through one is visible through the other. Simple values are immutable, so for
   them the distinction never shows.
 
-**Tests** → [02-declarations-and-scope.md](tests/02-declarations-and-scope.md)
+**Tests** → [02-declarations-and-scope.md](../tests/02-declarations-and-scope.md)
 
 ### 3.2 Scope and Visibility
 
@@ -242,7 +242,7 @@ body resolves its free names when it is called, so it sees a variable of the enc
 scope even if that variable was declared after the function literal — that is what
 lets `var f := func … f(…) … end` recurse.
 
-**Tests** → [02-declarations-and-scope.md](tests/02-declarations-and-scope.md) (`T-DECL-2xx`)
+**Tests** → [02-declarations-and-scope.md](../tests/02-declarations-and-scope.md) (`T-DECL-2xx`)
 
 ---
 
@@ -318,7 +318,7 @@ a := f(3)                   // value produced by a call
 - Assigning an array or tuple **aliases** it (see [§3.1](#31-variable-declaration)).
   Assigning to an array key that does not exist creates it.
 
-**Tests** → [03-assignment.md](tests/03-assignment.md)
+**Tests** → [03-assignment.md](../tests/03-assignment.md)
 
 ### 4.2 If
 
@@ -345,7 +345,7 @@ the condition must evaluate to a **boolean** — any other type, including `none
 runtime error; there is no truthiness rule. Each `Body` holds at least one statement, so
 an empty branch is a syntax error.
 
-**Tests** → [15-stmt-conditionals.md](tests/15-stmt-conditionals.md)
+**Tests** → [15-stmt-conditionals.md](../tests/15-stmt-conditionals.md)
 
 ### 4.3 IfShort
 
@@ -369,7 +369,7 @@ and no `end`. Its body extends **to the end of the line**, or to the first `end`
 the body. So `if ok => var a := 1; print a` runs both statements when `ok` holds, and
 the description's own `loop … if i = 100 => exit end` stays a valid one-liner.
 
-**Tests** → [15-stmt-conditionals.md](tests/15-stmt-conditionals.md) (`T-IF-2xx`)
+**Tests** → [15-stmt-conditionals.md](../tests/15-stmt-conditionals.md) (`T-IF-2xx`)
 
 ### 4.4 Body
 
@@ -394,7 +394,7 @@ statement, as the production says — `if c then else … end` and `while c loop
 syntax errors. Every `Body` (branch, loop body, function body) is a **scope**
 ([§3.2](#32-scope-and-visibility)).
 
-**Tests** → [01-lexical-and-literals.md](tests/01-lexical-and-literals.md) (`T-LEX-3xx`)
+**Tests** → [01-lexical-and-literals.md](../tests/01-lexical-and-literals.md) (`T-LEX-3xx`)
 
 ### 4.5 Loop
 
@@ -475,7 +475,7 @@ end
   and the next iteration overwrites it with the next value regardless.
 - A `while` condition must be boolean, as for `if`.
 
-**Tests** → [16-stmt-loops.md](tests/16-stmt-loops.md)
+**Tests** → [16-stmt-loops.md](../tests/16-stmt-loops.md)
 
 ### 4.6 Exit
 
@@ -505,7 +505,7 @@ level, in a branch outside any loop, or in a function body (a function body star
 fresh context even when the literal sits inside a loop) — is a **semantic error**,
 detected by Analyzer before execution.
 
-**Tests** → [16-stmt-loops.md](tests/16-stmt-loops.md) (`T-LOOP-4xx`)
+**Tests** → [16-stmt-loops.md](../tests/16-stmt-loops.md) (`T-LOOP-4xx`)
 
 ### 4.7 Return
 
@@ -539,7 +539,7 @@ off the end of an `is … end` body, both produce **`none`** as the call's value
 `return` that is not inside a function body is a **semantic error**, exactly like `exit`
 outside a loop.
 
-**Tests** → [14-type-functions.md](tests/14-type-functions.md) (`T-FUN-3xx`)
+**Tests** → [14-type-functions.md](../tests/14-type-functions.md) (`T-FUN-3xx`)
 
 ### 4.8 Print
 
@@ -587,7 +587,7 @@ print [1, "a", [2]]         // [1, a, [2]]
 print {a := 1, 2.0}         // {a := 1, 2.0}
 ```
 
-**Tests** → [17-stmt-print.md](tests/17-stmt-print.md)
+**Tests** → [17-stmt-print.md](../tests/17-stmt-print.md)
 
 ---
 
@@ -776,7 +776,7 @@ var f := func => 0
 print f is func             // true
 ```
 
-**Tests** → [11-op-type-check-is.md](tests/11-op-type-check-is.md), [18-expression-precedence.md](tests/18-expression-precedence.md)
+**Tests** → [11-op-type-check-is.md](../tests/11-op-type-check-is.md), [18-expression-precedence.md](../tests/18-expression-precedence.md)
 
 ---
 
@@ -823,7 +823,7 @@ assignment target it must **not** end in a call (`f() := 1` is a semantic error)
 statement on its own it **must** end in a call (`f()` and `t.f()` are statements,
 `f().x` is not).
 
-**Tests** → [12-type-arrays.md](tests/12-type-arrays.md), [13-type-tuples.md](tests/13-type-tuples.md), [14-type-functions.md](tests/14-type-functions.md)
+**Tests** → [12-type-arrays.md](../tests/12-type-arrays.md), [13-type-tuples.md](../tests/13-type-tuples.md), [14-type-functions.md](../tests/14-type-functions.md)
 
 ---
 
@@ -849,7 +849,7 @@ Literal
     | none
 ```
 
-**Tests** → [01-lexical-and-literals.md](tests/01-lexical-and-literals.md)
+**Tests** → [01-lexical-and-literals.md](../tests/01-lexical-and-literals.md)
 
 ### 7.1 Integer
 
@@ -1007,7 +1007,7 @@ b[1] := 9
 print a[1]                  // 9 — b aliases a
 ```
 
-**Tests** → [12-type-arrays.md](tests/12-type-arrays.md)
+**Tests** → [12-type-arrays.md](../tests/12-type-arrays.md)
 
 ### 7.6 Tuple
 
@@ -1076,7 +1076,7 @@ var mixedOrder := {1, a := 2, "s"}   // named and unnamed in any order
   derivable.
 - Tuples **alias** on assignment and argument passing, like arrays.
 
-**Tests** → [13-type-tuples.md](tests/13-type-tuples.md)
+**Tests** → [13-type-tuples.md](../tests/13-type-tuples.md)
 
 ### 7.7 Function
 
@@ -1151,7 +1151,7 @@ var adder := func(k) => func(x) => x + k
 print adder(10)(5)          // 15 — k is captured by the inner literal
 ```
 
-**Tests** → [14-type-functions.md](tests/14-type-functions.md)
+**Tests** → [14-type-functions.md](../tests/14-type-functions.md)
 
 ### 7.8 none
 
@@ -1192,7 +1192,7 @@ var f := func(x) => x
 print f(a) is none          // true
 ```
 
-**Tests** → [11-op-type-check-is.md](tests/11-op-type-check-is.md) (`T-IS-4xx`)
+**Tests** → [11-op-type-check-is.md](../tests/11-op-type-check-is.md) (`T-IS-4xx`)
 
 ---
 
@@ -1204,7 +1204,7 @@ and the selection of the appropriate operation algorithm is performed **dynamica
 during program execution**.
 
 The type matrix used by all the tests below is defined once in
-[tests/Tests.md](tests/Tests.md#type-matrix-convention).
+[tests/Tests.md](../tests/Tests.md#type-matrix-convention).
 
 ### 8.1 Addition
 
@@ -1238,7 +1238,7 @@ print {a := 1} + {b := 2}   // {a := 1, b := 2}  Tuple + Tuple -> Tuple
 // print 1 + "2"            // error: mixed integer/string is not allowed
 ```
 
-**Tests** → [04-op-addition.md](tests/04-op-addition.md)
+**Tests** → [04-op-addition.md](../tests/04-op-addition.md)
 
 ### 8.2 Subtraction
 
@@ -1268,7 +1268,7 @@ print 5.5 - 3.5             // 2.0      Real    - Real    -> Real
 // print [1,2] - [2]        // error: arrays are not allowed
 ```
 
-**Tests** → [05-op-subtraction.md](tests/05-op-subtraction.md)
+**Tests** → [05-op-subtraction.md](../tests/05-op-subtraction.md)
 
 ### 8.3 Multiplication
 
@@ -1295,7 +1295,7 @@ print 1.5 * 2.0             // 3.0      Real    * Real    -> Real
 // print "ab" * 2           // error: strings are not allowed
 ```
 
-**Tests** → [06-op-multiplication.md](tests/06-op-multiplication.md)
+**Tests** → [06-op-multiplication.md](../tests/06-op-multiplication.md)
 
 ### 8.4 Division
 
@@ -1335,7 +1335,7 @@ print -7 / -2               // 3
 // print 1.0 / 0.0          // runtime error
 ```
 
-**Tests** → [07-op-division.md](tests/07-op-division.md)
+**Tests** → [07-op-division.md](../tests/07-op-division.md)
 
 ### 8.5 Comparisons
 
@@ -1380,7 +1380,7 @@ print true /= false         // true     Boolean /= Boolean -> boolean   (extensi
 // print 1 = "1"            // error: mixed pair
 ```
 
-**Tests** → [08-op-comparison.md](tests/08-op-comparison.md)
+**Tests** → [08-op-comparison.md](../tests/08-op-comparison.md)
 
 ### 8.6 Unary plus and minus
 
@@ -1406,7 +1406,7 @@ print +2.5                  // 2.5      op Real    -> Real
 // print -"ab"              // error: string operand is not allowed
 ```
 
-**Tests** → [09-op-unary-sign.md](tests/09-op-unary-sign.md)
+**Tests** → [09-op-unary-sign.md](../tests/09-op-unary-sign.md)
 
 ### 8.7 Logical operations
 
@@ -1438,7 +1438,7 @@ even when the left one already decides the result, so `true or n` with `n` holdi
 `none` is an error and `false and f()` calls `f`. All three operators share one
 precedence level and associate left to right.
 
-**Tests** → [10-op-logical.md](tests/10-op-logical.md)
+**Tests** → [10-op-logical.md](../tests/10-op-logical.md)
 
 ### 8.8 Unary negation
 
@@ -1461,7 +1461,7 @@ print not false             // true
 // print not 1              // error: non-boolean operand is not allowed
 ```
 
-**Tests** → [10-op-logical.md](tests/10-op-logical.md) (`T-LOG-5xx`)
+**Tests** → [10-op-logical.md](../tests/10-op-logical.md) (`T-LOG-5xx`)
 
 ### 8.9 Type check: is
 
@@ -1501,7 +1501,7 @@ print 1 is int              // true — any Primary, not only a Reference (Q20)
 as its operand, not only a `Reference`, and binds tighter than every binary operator
 (see [§5.5](#55-unary)).
 
-**Tests** → [11-op-type-check-is.md](tests/11-op-type-check-is.md)
+**Tests** → [11-op-type-check-is.md](../tests/11-op-type-check-is.md)
 
 ---
 
@@ -1534,7 +1534,7 @@ narrowing (an array index or a range bound of `1.0` is an error), no number ↔ 
 conversion, no truthiness, and `print`'s rendering ([§4.8](#48-print)) does not produce
 string values.
 
-**Tests** → [19-implicit-conversions.md](tests/19-implicit-conversions.md)
+**Tests** → [19-implicit-conversions.md](../tests/19-implicit-conversions.md)
 
 ---
 
@@ -1679,7 +1679,7 @@ where it is silent choose the reading that is simplest to implement and to expla
 | Q18 | Falling off the end of a function          | The result of a function that terminates without `return` is not specified.                                                                                                                                                                                    | **`none`** — for both `return` without an expression and running off the end of an `is … end` body.                                                                                                                                                                                                                                                                                                                                                                                                                |
 | Q19 | Recursion / closures                       | Whether a function literal captures its enclosing scope is not specified.                                                                                                                                                                                      | **Lexical closures, captured by reference.** A function literal captures the scope it is written in; the body resolves free names **at call time** in that scope and its ancestors, so it sees every variable declared there by the time of the call — including ones declared after the literal — with their current values, and may assign them. The declaration `var f := func …` has completed by the time `f` is called, so `f` can call itself: recursion needs no extra rule.                                                                                                              |
 | Q20 | `is` operand                               | `Unary : Reference is TypeIndicator` restricts `is` to references — `1 is int` on a literal is not derivable.                                                                                                                                                  | **`is` accepts any `Primary`** (part of the Q4 grammar fix). `1 is int` and `(1 + 1) is int` parse. `is` sits at the `Unary` level, so it binds tighter than every binary operator: `a is int and true` is `(a is int) and true`, and `a is int + 1` is `(a is int) + 1`, a runtime error.                                                                                                                                                                                                                          |
-| Q21 | Reading input                              | There is no input construct at all: `print` is the only I/O in the statement list.                                                                                                                                                                             | **No input.** Programs are closed; all data is literal. A test is a single source file, and the suite needs no fixture files. The options that were considered are kept in [tests/custom/Custom.md](tests/custom/Custom.md#resolved-question-do-we-need-to-read-input) for the record.                                                                                                                                                                                                                              |
+| Q21 | Reading input                              | There is no input construct at all: `print` is the only I/O in the statement list.                                                                                                                                                                             | **No input.** Programs are closed; all data is literal. A test is a single source file, and the suite needs no fixture files. The options that were considered are kept in [tests/custom/Custom.md](../tests/custom/Custom.md#resolved-question-do-we-need-to-read-input) for the record.                                                                                                                                                                                                                              |
 
 ### Q22–Q41 — questions raised while writing the tests
 
@@ -1714,5 +1714,5 @@ raised it.
 | #   | Topic | Question | Decision |
 | --- | ----- | -------- | -------- |
 | Q42 | Calls and functions without arguments | `Reference ( Expression { , Expression } )` and `func [ ( IDENT { , IDENT } ) ]` require at least one argument / parameter inside the parentheses, so `f()` is not derivable — yet a function declared without parameters has to be called somehow. | **Empty parentheses are allowed** in both places: `Reference ( [ Expression { , Expression } ] )` and `func [ ( [ IDENT { , IDENT } ] ) ]`. `f()` calls a function with no arguments; `func()` is the same as `func`. |
-| Q43 | Newlines inside brackets | A newline separates statements, so an array, tuple or argument list written over several lines would break apart. | **Inside `( )`, `[ ]` and `{ }` a newline is ignored.** Everywhere else it still separates statements. Used by [tests/custom](tests/custom/Custom.md) `10-matrix-operations`, `12-tuple-records`. |
+| Q43 | Newlines inside brackets | A newline separates statements, so an array, tuple or argument list written over several lines would break apart. | **Inside `( )`, `[ ]` and `{ }` a newline is ignored.** Everywhere else it still separates statements. Used by [tests/custom](../tests/custom/Custom.md) `10-matrix-operations`, `12-tuple-records`. |
 | Q44 | A number after `.` | `t.1.a` is a tuple position followed by a name, but a lexer reading `1.` would start a real literal; `t.1.5` would become `t . 1.5`. | **Right after `.`, a digit sequence is always an `INTEGER`** — never the start of a real. `t.1.a` is `t . 1 . a`, and `t.1.5` is `t . 1 . 5` (position 5 of element 1). See `T-TUP-403`, `T-TUP-107`. |
