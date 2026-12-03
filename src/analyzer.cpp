@@ -93,6 +93,11 @@ private:
             optimizeExpr(s->from);
             optimizeExpr(s->to);
             for (Expr* value : s->values) optimizeExpr(value);
+            if (s->kind == S_IF && s->cond->kind == E_BOOL) {
+                auto& unreachable = s->cond->boolValue ? s->elseBody : s->thenBody;
+                removedStatements += unreachable.size();
+                destroyProgram(unreachable);
+            }
             optimizeStmts(s->thenBody);
             optimizeStmts(s->elseBody);
             optimizeStmts(s->body);

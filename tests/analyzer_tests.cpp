@@ -222,6 +222,19 @@ int main() {
             require(folded->line == 1 && folded->column == 13, "folded source location");
         });
 
+        test("prune only branches with literal boolean conditions", [] {
+            Program p("if 1 < 2 then print 1 else print 2 end\n"
+                      "if false then print 3 else print 4 end\n"
+                      "if flag then print 5 else print 6 end");
+            Analyzer a;
+            a.run(p.body);
+            require(p.body[0]->thenBody.size() == 1 && p.body[0]->elseBody.empty(), "true branch");
+            require(p.body[1]->thenBody.empty() && p.body[1]->elseBody.size() == 1, "false branch");
+            require(p.body[2]->thenBody.size() == 1 && p.body[2]->elseBody.size() == 1, "dynamic condition");
+            require(a.removedStatements == 2, "pruning count");
+            semanticError("if false then exit end", "'exit'");
+        });
+
         test("unreachable tails are removed in their own bodies", [] {
             Program p("var f := func is\nif true then return 1; print 111 end\n"
                       "print 222\nreturn 2\nprint 333\nend\n"

@@ -59,6 +59,8 @@ After all checks succeed, the second pass modifies the AST:
 2. **Unreachable-code removal:** statements after a direct `return` or `exit` in the
    same body are deleted. A conditional return does not remove code after its `if`;
    code after a loop with `exit` stays. Block scopes are preserved.
+3. **Constant branches:** when an if condition folds to a boolean literal, the analyzer
+   clears the unreachable branch and retains the if node and its scope.
 
 All branches and even unreachable tails are checked before optimization. Types,
 undeclared names, duplicate declarations, and function arity remain runtime concerns

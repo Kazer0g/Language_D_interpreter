@@ -39,9 +39,10 @@ g++ -std=c++17 -Wall -Wextra -o main main.cpp
 
 ## Семантический анализ и оптимизации
 
-Примеры лежат в [analyzer/](analyzer/).
+Примеры лежат в [analyzer/](analyzer/). В [constant-branches.d](analyzer/constant-branches.d) сравните деревья: строки `unreachable else` и `unreachable then` исчезают после оптимизации, а обе ветви внутри цикла сохраняются.
 
 ```sh
+./main --before-after demos/analyzer/constant-branches.d
 ./main --before-after demos/analyzer/constants.d
 ./main --before-after demos/analyzer/unreachable.d
 ```
