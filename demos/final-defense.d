@@ -4,6 +4,7 @@ var errorMode := 0
 
 // A sparse array and two names for the same object.
 var raw := [5, 8]
+var pair := {first := raw[1], rest := raw + [15]}
 var alias := raw
 alias[10] := 12
 print "raw:", raw[1], raw[2], raw[3], raw[10]
@@ -47,6 +48,8 @@ else
     status := "retry"
 end
 print status, passed, "first:", scores[i]
+
+if false then print "unreachable then" else print "fallback" end
 
 // Select one runtime error per run. Zero is the successful demo.
 if errorMode = 1 then print 1 / 0 end
